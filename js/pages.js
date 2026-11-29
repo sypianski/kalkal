@@ -3,7 +3,7 @@
 
 const PageI18N = {
   en: {
-    nav: { converter: 'Converter', calendars: 'Calendars', methodology: 'Methodology', dynasties: 'Regnal Tables', android: 'Android' },
+    nav: { converter: 'Converter', calendars: 'Calendars', methodology: 'Methodology', dynasties: 'Regnal Tables', app: 'App' },
     calPageTitle: 'Calendar Systems',
     dynPageTitle: 'Regnal Tables',
     dynPageSubtitle: 'Chronological tables of rulers and dynasties',
@@ -201,7 +201,7 @@ const PageI18N = {
   },
 
   pl: {
-    nav: { converter: 'Konwerter', calendars: 'Kalendarze', methodology: 'Metodologia', dynasties: 'Tablice panowa\u0144', android: 'Android' },
+    nav: { converter: 'Konwerter', calendars: 'Kalendarze', methodology: 'Metodologia', dynasties: 'Tablice panowa\u0144', app: 'Aplikacja' },
     calPageTitle: 'Systemy kalendarzowe',
     dynPageTitle: 'Tablice panowa\u0144',
     dynPageSubtitle: 'Tablice chronologiczne w\u0142adc\u00f3w i dynastii',
@@ -381,7 +381,7 @@ const PageI18N = {
   },
 
   eo: {
-    nav: { converter: 'Konvertilo', calendars: 'Kalendaroj', methodology: 'Metodologio', dynasties: 'Regnotabeloj', android: 'Android' },
+    nav: { converter: 'Konvertilo', calendars: 'Kalendaroj', methodology: 'Metodologio', dynasties: 'Regnotabeloj', app: 'Apliko' },
     calPageTitle: 'Kalendarsistemoj',
     dynPageTitle: 'Regnotabeloj',
     dynPageSubtitle: 'Kronologiaj tabeloj de regantoj kaj dinastioj',

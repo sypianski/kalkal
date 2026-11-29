@@ -6006,7 +6006,7 @@ body {
   .page-nav a[data-nav="calendars"]::before   { content: "\25A6"; }
   .page-nav a[data-nav="methodology"]::before { content: "\25C6"; }
   .page-nav a[data-nav="eclipses"]::before    { content: "\25D0"; }
-  .page-nav a[data-nav="android"]::before     { content: "\2B07"; }
+  .page-nav a[data-nav="app"]::before         { content: "\2B07"; }
   .page-nav a[data-nav="dynasties"]::before   { content: "\25A4"; }
 
   /* Hide eclipses on mobile */
@@ -6710,7 +6710,7 @@ body {
 }
 
 /* ============================================================================
-   ABOUT PAGE — quiet card (also used by privacy.html and android.html)
+   ABOUT PAGE — quiet card (also used by privacy.html and app.html)
    ============================================================================ */
 
 .about-page {

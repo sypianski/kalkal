@@ -287,7 +287,7 @@ html[data-display="eink"] .katex-display {
 
 /* ---- Rozmiary spoza style.css ---- */
 html[data-display="eink"] .katex { font-size: 1.45em; }   /* indeksy KaTeX schodziły do 13 px */
-/* Inline style="font-size:…" (np. android.html) — generator ich nie widzi;
+/* Inline style="font-size:…" (np. app.html) — generator ich nie widzi;
    !important, bo atrybut style inaczej wygrywa. */
 html[data-display="eink"] [style*="font-size"] { font-size: max(0.78rem, 1em) !important; }
 

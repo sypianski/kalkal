@@ -8436,3 +8436,25 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
   /* link „about … calendar →” pod polem: cel dotyku ≥ 44 px */
   .cal-desc-link { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ---- Historia: czytelny rozmiar na każdej szerokości ----
+   Wcześniejsze reguły dawały wpisom 0.72–0.82 rem (11–13 px), a tytułowi i przyciskowi
+   „Wyczyść” 0.65 rem. Tu jedno źródło prawdy: wpisy ≥ 15 px, przyciski i tytuły ≥ 13 px. */
+.history-entry {
+  font-size: 0.9375rem !important;
+  grid-template-columns: minmax(10.5rem, 14rem) 1fr;
+}
+.history-title { font-size: 0.8125rem !important; }
+.history-clear-btn,
+.history-clear { font-size: 0.8125rem !important; }
+.history-empty,
+.history-empty-instruction { font-size: 1rem !important; }
+
+@media (max-width: 600px) {
+  /* dwie równe kolumny zamiast sztywnych 10.5 em z rozmiaru 0.72 rem */
+  .history-entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 0.75em !important;
+    font-size: 0.9375rem !important;
+  }
+}

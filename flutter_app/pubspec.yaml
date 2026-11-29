@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.10+16
+version: 1.0.10+17
 
 environment:
   sdk: ^3.11.4
@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.3.0
   url_launcher: ^6.3.0
+  package_info_plus: ^8.3.0
   http: ^1.2.0
 
 dev_dependencies:
@@ -66,6 +67,11 @@ flutter:
     - family: NotoSansMono
       fonts:
         - asset: assets/fonts/NotoSansMono-Regular.ttf
+    - family: Archivo   # kalkal sans (OFL), instancje wdth=100 z Archivo[wdth,wght].ttf; brakujące znaki ISO 233 bierze NotoSans
+      fonts:
+        - asset: assets/fonts/Archivo-Regular.ttf
+        - asset: assets/fonts/Archivo-Bold.ttf
+          weight: 700
     - family: NotoSans
       fonts:
         - asset: assets/fonts/NotoSans-Regular.ttf
@@ -75,6 +81,11 @@ flutter:
       fonts:
         - asset: assets/fonts/CharisSIL-Regular.ttf
         - asset: assets/fonts/CharisSIL-Bold.ttf
+          weight: 700
+    - family: KalkalArrows   # ← → ↔ ▾ w kroju i grubości Noto Sans Mono (NotoSans ich nie ma)
+      fonts:
+        - asset: assets/fonts/KalkalArrows-Regular.ttf
+        - asset: assets/fonts/KalkalArrows-Bold.ttf
           weight: 700
     - family: Amiri
       fonts:

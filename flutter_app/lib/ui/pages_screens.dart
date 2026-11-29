@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../i18n/i18n.dart';
@@ -838,6 +839,28 @@ class AboutScreen extends StatelessWidget {
   void _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
+  // Feedback form (sypian.ski/fidbek → fidbekilo → GitHub Issues). The link
+  // only prefills app, version and system type; nothing is sent by the app.
+  Future<void> _openFeedback() async {
+    var version = '';
+    try {
+      version = (await PackageInfo.fromPlatform()).version;
+    } catch (_) {}
+    final os = kIsWeb
+        ? 'web'
+        : switch (defaultTargetPlatform) {
+            TargetPlatform.iOS => 'iOS',
+            TargetPlatform.android => 'Android',
+            TargetPlatform.macOS => 'macOS',
+            _ => '',
+          };
+    _open(Uri.https('sypian.ski', '/fidbek/', {
+      'app': 'kalkal',
+      if (version.isNotEmpty) 'v': version,
+      if (os.isNotEmpty) 'os': os,
+    }).toString());
+  }
+
   @override
   Widget build(BuildContext context) {
     String a(String k) => PagesI18n.aboutT(lang, k);
@@ -881,6 +904,7 @@ class AboutScreen extends StatelessWidget {
                     children: [
                       _textLink('✉ ${a('email')}',
                           () => _open('mailto:sypianski@outlook.com')),
+                      _textLink('✎ ${a('feedback')}', _openFeedback),
                       if (showKofi)
                         _textLink(
                             a('kofi'), () => _open('https://ko-fi.com/sypianski')),

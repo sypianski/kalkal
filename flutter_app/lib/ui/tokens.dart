@@ -10,6 +10,8 @@ const kInk = Color(0xFF000000);
 const kInk800 = Color(0xFF111111);
 const kInk700 = Color(0xFF333333);
 const kInk600 = Color(0xFF555555);
+const kHint = Color(0xFF6B6B6B); // placeholder: 5.3:1 on white (was #BBB, 1.9:1)
+const kField = Color(0xFFECECE8); // fill of input fields and pickers
 const kInk500 = Color(0xFF777777);
 const kInk400 = Color(0xFF999999);
 const kInk300 = Color(0xFFBBBBBB);
@@ -28,9 +30,15 @@ bool isWide(BuildContext context) =>
 
 // Fonts (bundled assets — see pubspec.yaml)
 const kMono = 'NotoSansMono';
-const kSans = 'NotoSans';
+// Archivo (wybór 2026-11-29) nie ma części znaków ISO 233 (ḍ ḏ ḫ ṯ ẓ ʿ ʾ…) ani ▾ / ⇄:
+// ich w pierwszej kolejności szuka NotoSans (kSansFallback), potem KalkalArrows i Charis SIL.
+const kSans = 'Archivo';
+const kSansFallback = 'NotoSans';
 const kCharis = 'CharisSIL';
 const kAmiri = 'Amiri';
+// Strzałki ← → ↔ ▾: NotoSans ich nie ma, a Charis SIL rysuje cienkie szeryfowe —
+// podzbiór Noto Sans Mono stoi w fallbacku pierwszy, żeby strzałka pasowała do tekstu.
+const kArrows = 'KalkalArrows';
 
 // Phone type scale (logical px, step ≈ 1.15–1.25). The old scale ran 9–12.5 px
 // for half of all text; on a 6" screen that is caption size even for content.
@@ -75,7 +83,7 @@ TextStyle sans(double size,
       color: color,
       letterSpacing: letterSpacing,
       height: height,
-      fontFamilyFallback: const [kCharis, kAmiri, kMono],
+      fontFamilyFallback: const [kSansFallback, kArrows, kCharis, kAmiri, kMono],
     );
 
 /// Phone result widgets pick sans or mono per call site; wide stays mono.
@@ -104,7 +112,7 @@ TextStyle mono(double size,
       height: height,
       // ISO 233 transliteration chars (Ǧ, ʿ, Ḥ…) fall back to Charis SIL,
       // Arabic script to Amiri — mirrors css/fonts.css stacks.
-      fontFamilyFallback: const [kCharis, kAmiri, kSans],
+      fontFamilyFallback: const [kArrows, kCharis, kAmiri, kSansFallback],
     );
 
 /// E-ink look (TASK-17), the Flutter side of css/eink.css: the whole app is

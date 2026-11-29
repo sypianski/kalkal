@@ -8,6 +8,8 @@ import 'tokens.dart';
 /// Underline-only input inside a slab: mono 700, 2px black bottom border.
 InputDecoration slabInputDecoration() => const InputDecoration(
       isDense: true,
+      filled: true,
+      fillColor: kField,
       border: UnderlineInputBorder(
         borderSide: BorderSide(color: kInk, width: 2),
       ),
@@ -17,7 +19,7 @@ InputDecoration slabInputDecoration() => const InputDecoration(
       focusedBorder: UnderlineInputBorder(
         borderSide: BorderSide(color: kInk, width: 2),
       ),
-      contentPadding: EdgeInsets.symmetric(vertical: 8),
+      contentPadding: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
     );
 
 /// Collapsible tile — `.tile-toggle` + `.tile-content` from the web app.

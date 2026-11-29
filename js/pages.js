@@ -189,6 +189,7 @@ const PageI18N = {
       note: 'The tool is free. If you find it useful, you can buy me a coffee.',
       kofi: 'Buy me a coffee',
       email: 'Write to me',
+      feedback: 'Send feedback',
       github: 'Code on GitHub',
       citeTitle: 'How to cite',
       citeText: 'Sypiański, J. kalkal: multi-calendar date converter. kalkal.online, 2026.',
@@ -367,6 +368,7 @@ const PageI18N = {
       note: 'Narz\u0119dzie jest bezp\u0142atne. Je\u015bli ci si\u0119 przydaje, mo\u017cesz postawi\u0107 mi kaw\u0119.',
       kofi: 'Postaw mi kaw\u0119',
       email: 'Napisz do mnie',
+      feedback: 'Wy\u015blij uwagi',
       github: 'Kod na GitHubie',
       citeTitle: 'Jak cytować',
       citeText: 'Sypiański, J. kalkal: konwerter dat między kalendarzami. kalkal.online, 2026.',
@@ -460,6 +462,7 @@ const PageI18N = {
       note: 'La ilo estas senpaga. Se ĝi utilas al vi, vi povas regali min per kafo.',
       kofi: 'Regalu min per kafo',
       email: 'Skribu al mi',
+      feedback: 'Sendu rimarkojn',
       github: 'Kodo en GitHub',
       citeTitle: 'Kiel citi',
       citeText: 'Sypiański, J. kalkal: datokonvertilo inter kalendaroj. kalkal.online, 2026.',
@@ -562,6 +565,20 @@ const SEASON_LABELS = {
         var key = el.dataset.about;
         if (a[key]) el.textContent = a[key];
       });
+      // Feedback form (sypian.ski/fidbek, fidbekilo): prefill app + system so the
+      // report arrives with context. No version: the web app has none.
+      var fb = document.getElementById('feedback-link');
+      if (fb) {
+        var uaData = navigator.userAgentData;
+        var plat = (uaData && uaData.platform) || navigator.platform || '';
+        var ua = navigator.userAgent || '';
+        var sys = /iPhone|iPad|iPod/.test(ua) || (plat === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iOS'
+          : /Android/.test(ua) ? 'Android'
+          : /Mac/.test(plat) ? 'macOS'
+          : /Win/.test(plat) ? 'Windows'
+          : /Linux|X11/.test(plat + ua) ? 'Linux' : '';
+        fb.href = 'https://sypian.ski/fidbek/?app=kalkal&os=' + encodeURIComponent(sys ? sys + ', web' : 'web');
+      }
     }
 
     const CAL_GROUPS = [

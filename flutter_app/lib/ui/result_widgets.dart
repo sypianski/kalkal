@@ -651,14 +651,17 @@ class HistoryPanel extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
-                        width: 126,
-                        child: Text(s.src,
-                            style: face(phone, kTsCaption, weight: FontWeight.w700)),
-                      ),
+                      // 14 px (kTsMeta), nie 12: wpisy historii są treścią, nie etykietą.
                       Expanded(
+                        flex: 5,
+                        child: Text(s.src,
+                            style: face(phone, kTsMeta, weight: FontWeight.w700)),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        flex: 6,
                         child:
-                            Text(s.res, style: face(phone, kTsCaption, color: kInk600)),
+                            Text(s.res, style: face(phone, kTsMeta, color: kInk600)),
                       ),
                     ],
                   ),
@@ -694,7 +697,7 @@ class HistoryPanel extends StatelessWidget {
               },
               child: Text(
                 I18n.t(lang, 'clearHistory').toUpperCase(),
-                style: face(phone, kTsCaption,
+                style: face(phone, kTsMeta,
                     weight: FontWeight.w700,
                     color: kInk600,
                     letterSpacing: 1.2),

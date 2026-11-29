@@ -285,9 +285,8 @@ class ConverterScreenState extends State<ConverterScreen> {
   Widget _phoneLabel(String key) => Padding(
         padding: const EdgeInsets.only(bottom: 2),
         child: Text(
-          I18n.t(_lang, key).toUpperCase(),
-          style: mono(kTsCaption,
-              weight: FontWeight.w700, color: kInk600, letterSpacing: 2),
+          I18n.t(_lang, key),
+          style: sans(kTsMeta, weight: FontWeight.w700, color: kInk700),
         ),
       );
 
@@ -332,7 +331,13 @@ class ConverterScreenState extends State<ConverterScreen> {
             ],
           ),
           gap,
-          _phoneLabel('toLabel'),
+          Row(
+            children: [
+              _phoneLabel('toLabel'),
+              const Spacer(),
+              _swapButton(),
+            ],
+          ),
           _toField(),
         ],
       ),
@@ -344,7 +349,8 @@ class ConverterScreenState extends State<ConverterScreen> {
       calId: _fromId,
       onPick: () async {
         final id =
-            await showCalendarPicker(context, _lang, selectedId: _fromId);
+            await showCalendarPicker(context, _lang,
+                selectedId: _fromId, onAbout: widget.onOpenCalendarPage);
         if (id == null) return;
         setState(() {
           _fromId = id;
@@ -362,7 +368,8 @@ class ConverterScreenState extends State<ConverterScreen> {
       calId: _toId ?? 'gregorian',
       onPick: () async {
         final id = await showCalendarPicker(context, _lang,
-            selectedId: _toId ?? 'gregorian');
+            selectedId: _toId ?? 'gregorian',
+            onAbout: widget.onOpenCalendarPage);
         if (id == null) return;
         setState(() => _toId = id);
         _clearError();
@@ -372,57 +379,83 @@ class ConverterScreenState extends State<ConverterScreen> {
     );
   }
 
+  // Calendar picker field: filled, underlined, name in Noto Sans, ▾ at the end.
+  // The calendar's description link lives in the picker sheet (ⓘ on each row).
   Widget _calField({required String calId, required VoidCallback onPick}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        InkWell(
-          onTap: onPick,
-          child: Container(
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: kInk, width: 2)),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    I18n.calendarName(_lang, calId),
-                    style: mono(16, weight: FontWeight.w700),
-                  ),
-                ),
-                Text('▾', style: mono(kTsBody, weight: FontWeight.w700)),
-              ],
-            ),
-          ),
+    return InkWell(
+      onTap: onPick,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        decoration: const BoxDecoration(
+          color: kField,
+          border: Border(bottom: BorderSide(color: kInk, width: 2)),
         ),
-        // Full-width row ≥ 44 px high (replaces the 6 px gap above it): the
-        // text alone was a ~14 px tap target.
-        InkWell(
-          onTap: () => widget.onOpenCalendarPage?.call(calId),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 44),
-            alignment: Alignment.centerLeft,
-            child: Text(
-              I18n.t(_lang, 'aboutCalendarTpl')
-                  .replaceAll('{name}', I18n.calendarName(_lang, calId)),
-              style: sans(kTsMeta, color: kSignal)
-                  .copyWith(decoration: TextDecoration.underline),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                I18n.calendarName(_lang, calId),
+                style: sans(kTsBody, weight: FontWeight.w700),
+              ),
             ),
-          ),
+            Text('▾', style: mono(kTsBody, weight: FontWeight.w700)),
+          ],
         ),
-      ],
+      ),
     );
+  }
+
+  // ⇄ swap From and To (web: swapCalendars). Without a fresh result the date
+  // fields are cleared too, as on the web; the year means nothing in the other
+  // calendar.
+  Widget _swapButton() {
+    return Semantics(
+      button: true,
+      label: I18n.t(_lang, 'swapCalendars'),
+      child: InkWell(
+        onTap: _swapCalendars,
+        child: SizedBox(
+          width: 48,
+          height: 40,
+          child: Center(
+            child: Container(
+              width: 36,
+              height: 32,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: kSurface,
+                border: Border.all(color: kInk, width: 2),
+              ),
+              child: const Icon(Icons.swap_horiz, size: 22, color: kInk),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _swapCalendars() {
+    final from = _fromId;
+    setState(() {
+      _fromId = _toId ?? 'gregorian';
+      _toId = from;
+      _yearCtl.clear();
+      _month = null;
+      _dayCtl.clear();
+    });
+    Prefs.instance.fromCal = _fromId;
+    _clearError();
   }
 
   Widget _yearField() {
     return TextField(
       controller: _yearCtl,
       keyboardType: TextInputType.number,
-      style: mono(20, weight: FontWeight.w800),
+      style: sans(20, weight: FontWeight.w700),
       decoration: slabInputDecoration().copyWith(
-        hintText: '1445',
-        hintStyle: mono(20, weight: FontWeight.w800, color: kInk300),
+        hintText: I18n.t(_lang, 'yearPlaceholder'),
+        hintStyle: sans(20, weight: FontWeight.w700, color: kHint),
       ),
       onTap: () => _yearCtl.selection =
           TextSelection(baseOffset: 0, extentOffset: _yearCtl.text.length),
@@ -455,17 +488,21 @@ class ConverterScreenState extends State<ConverterScreen> {
         if (_hasResult) _convert();
       },
       child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
         decoration: const BoxDecoration(
+          color: kField,
           border: Border(bottom: BorderSide(color: kInk, width: 2)),
         ),
-        padding: EdgeInsets.symmetric(vertical: vPad),
+        padding: EdgeInsets.symmetric(vertical: vPad, horizontal: 10),
         child: Row(
           children: [
             Expanded(
               child: Text(
-                hasMonth ? monthNames[_month! - 1] : '—',
-                style: mono(size,
-                    weight: FontWeight.w700, color: hasMonth ? kInk : kInk300),
+                hasMonth
+                    ? monthNames[_month! - 1]
+                    : I18n.t(_lang, 'monthPlaceholder'),
+                style: sans(size,
+                    weight: FontWeight.w700, color: hasMonth ? kInk : kHint),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -480,10 +517,10 @@ class ConverterScreenState extends State<ConverterScreen> {
     return TextField(
       controller: _dayCtl,
       keyboardType: TextInputType.number,
-      style: mono(size, weight: FontWeight.w800),
+      style: sans(size, weight: FontWeight.w700),
       decoration: slabInputDecoration().copyWith(
         hintText: '—',
-        hintStyle: mono(size, weight: FontWeight.w800, color: kInk300),
+        hintStyle: sans(size, weight: FontWeight.w700, color: kHint),
       ),
       onTap: () => _dayCtl.selection =
           TextSelection(baseOffset: 0, extentOffset: _dayCtl.text.length),
@@ -521,11 +558,8 @@ class ConverterScreenState extends State<ConverterScreen> {
   BoxDecoration get _wideCard =>
       slabDecoration(border: kBorderResult, shadow: 8);
 
-  Widget _wideLabel(String text) => Text(
-        text.toUpperCase(),
-        style: mono(kTsCaption,
-            color: kInk600, weight: FontWeight.w700, letterSpacing: 2.4),
-      );
+  Widget _wideLabel(String text) =>
+      Text(text, style: sans(kTsMeta, color: kInk700, weight: FontWeight.w700));
 
   Widget _wideBuild() {
     final history = Prefs.instance.history;
@@ -565,7 +599,8 @@ class ConverterScreenState extends State<ConverterScreen> {
             calId: _fromId,
             onPick: () async {
               final id =
-                  await showCalendarPicker(context, _lang, selectedId: _fromId);
+                  await showCalendarPicker(context, _lang,
+                selectedId: _fromId, onAbout: widget.onOpenCalendarPage);
               if (id == null) return;
               setState(() {
                 _fromId = id;
@@ -581,8 +616,11 @@ class ConverterScreenState extends State<ConverterScreen> {
           TextField(
             controller: _yearCtl,
             keyboardType: TextInputType.number,
-            style: mono(24, weight: FontWeight.w800),
-            decoration: slabInputDecoration(),
+            style: sans(24, weight: FontWeight.w700),
+            decoration: slabInputDecoration().copyWith(
+              hintText: I18n.t(_lang, 'yearPlaceholder'),
+              hintStyle: sans(24, weight: FontWeight.w700, color: kHint),
+            ),
             onTap: () => _yearCtl.selection = TextSelection(
                 baseOffset: 0, extentOffset: _yearCtl.text.length),
             onChanged: (_) {
@@ -622,46 +660,29 @@ class ConverterScreenState extends State<ConverterScreen> {
     );
   }
 
-  // Calendar field: bold name, underline, "about … →" link beneath.
+  // Wide calendar field: same filled field as the phone's, a little larger.
   Widget _wideCalField({required String calId, required VoidCallback onPick}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        InkWell(
-          onTap: onPick,
-          child: Container(
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: kInk, width: 2)),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    I18n.calendarName(_lang, calId).toUpperCase(),
-                    style: mono(kTsBody, weight: FontWeight.w800, letterSpacing: 1),
-                  ),
-                ),
-                Text('▾', style: mono(kTsMeta, weight: FontWeight.w700)),
-              ],
-            ),
-          ),
+    return InkWell(
+      onTap: onPick,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44),
+        decoration: const BoxDecoration(
+          color: kField,
+          border: Border(bottom: BorderSide(color: kInk, width: 2)),
         ),
-        const SizedBox(height: 6),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: InkWell(
-            onTap: () => widget.onOpenCalendarPage?.call(calId),
-            child: Text(
-              I18n.t(_lang, 'aboutCalendarTpl')
-                  .replaceAll('{name}', I18n.calendarName(_lang, calId))
-                  .toUpperCase(),
-              style: mono(kTsCaption, color: kSignal, letterSpacing: 0.8)
-                  .copyWith(decoration: TextDecoration.underline),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                I18n.calendarName(_lang, calId),
+                style: sans(kTsBody, weight: FontWeight.w700),
+              ),
             ),
-          ),
+            Text('▾', style: mono(kTsMeta, weight: FontWeight.w700)),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -715,7 +736,8 @@ class ConverterScreenState extends State<ConverterScreen> {
                   calId: _toId ?? 'gregorian',
                   onPick: () async {
                     final id = await showCalendarPicker(context, _lang,
-                        selectedId: _toId ?? 'gregorian');
+                        selectedId: _toId ?? 'gregorian',
+                        onAbout: widget.onOpenCalendarPage);
                     if (id == null) return;
                     setState(() => _toId = id);
                     _clearError();
@@ -723,6 +745,10 @@ class ConverterScreenState extends State<ConverterScreen> {
                   },
                 ),
               ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(child: _swapButton()),
             ),
           ],
         ),

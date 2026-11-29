@@ -8636,3 +8636,84 @@ pre, code, kbd, samp { font-family: var(--font-code); }
 @media (display-mode: standalone) and (max-width: 600px) {
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ============================================================
+   Ekran Autor na telefonie i w PWA (wybór z selektora aspektilo,
+   kalkal-autor-flutter-ux, 2026-11-29; lustro AboutScreen we Flutterze):
+   płyta z twardym cieniem, imię i nazwisko w jednej linii, dwa przyciski
+   obok siebie, linki jako wiersze ze strzałką, cytowanie w jednym wierszu
+   (dotknięcie kopiuje). Komputer (> 600 px) bez zmian.
+   ============================================================ */
+@media (max-width: 600px) {
+  .colophon {
+    width: calc(100% - 5px);
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink));
+    box-shadow: 5px 5px 0 var(--brut-shadow);
+  }
+  .colophon-body { padding: 18px; }
+  .colophon-name {
+    font-size: 30px;
+    line-height: 1.1;
+    letter-spacing: -0.2px;
+    margin-block-end: 14px;
+  }
+  .colophon-name span { display: inline; }
+  .colophon-bio { margin-block-end: 18px; }
+  .colophon-note { margin-block-end: 14px; }
+
+  .about-links { flex-direction: row; gap: 8px; }
+  .about-link {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 8px;
+    font-size: 0.8125rem;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .about-textlinks {
+    display: block;
+    margin: 14px 0 0;
+    border-block-end: 1px solid var(--ink-300);
+    font-size: 0.875rem;
+  }
+  .about-textlinks a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    border-block-start: 1px solid var(--ink-300);
+    text-decoration: none;
+  }
+  .about-textlinks a::after {
+    content: "\2192";
+    margin-inline-start: auto;
+    font-weight: 700;
+  }
+
+  .about-cite {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    margin-block-start: 16px;
+    padding: 0 12px;
+    border: 1px solid var(--ink-500);
+  }
+  .about-cite-title { flex: 1; }
+  /* zdanie zostaje w DOM (kopiuje je skrypt), ale nie jest widoczne */
+  .about-cite-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .about-cite-copy { justify-self: auto; font-size: 0.875rem; }
+  .about-cite-copy::after { content: ""; position: absolute; inset: 0; }
+  .about-foot { margin-block-start: 14px; padding-block-start: 10px; }
+}

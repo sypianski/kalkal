@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kalkal-v74';
+const CACHE_VERSION = 'kalkal-v75';
 // Relative to the SW scope so it works under a subdirectory mount
 // (e.g. /kalkal/). Absolute '/...' paths pointed at the origin root and
 // 404'd here, which aborted addAll and left the old SW serving stale builds.
@@ -85,7 +85,9 @@ self.addEventListener('fetch', event => {
   // immediately; cache is only an offline fallback. Cache-first here is what
   // froze users on stale builds — never reintroduce it for these assets.
   event.respondWith(
-    fetch(event.request).then(response => {
+    // cache: 'no-cache' = zawsze zapytaj serwer (304, gdy bez zmian). Bez tego przeglądarka trzyma HTML/CSS
+    // do 4 h (Cache-Control max-age=14400 z Cloudflare) i „network-first” nie pokazuje świeżego deployu.
+    fetch(event.request, url.origin === self.location.origin ? { cache: 'no-cache' } : undefined).then(response => {
       if (response.ok && url.origin === self.location.origin) {
         const clone = response.clone();
         caches.open(CACHE_VERSION).then(cache => cache.put(event.request, clone));

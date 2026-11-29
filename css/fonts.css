@@ -675,20 +675,34 @@
   unicode-range: U+2190-2195, U+21D2, U+21D4, U+25B8, U+25BE;
 }
 
-/* Archivo (OFL): krój formularza i tekstu ciągłego — ten sam co w aplikacji mobilnej (flutter_app/assets/fonts).
-   Podzbiór: łacina + łacina rozszerzona (polskie ogonki), 400 i 700. Brakujące litery ISO 233 (ḍ ḏ ḫ ṯ ẓ ʿ ʾ)
-   i strzałki bierze z rodziny Noto Sans (stos --font-sans). */
+/* Chivo (OFL): krój formularza i tekstu ciągłego (wybór z selektora kalkal-kroj-ux, 2026-11-29; wcześniej Archivo,
+   które wyglądało zbyt „helwetycznie”). Podzbiór: łacina + łacina rozszerzona (polskie ogonki), wagi 400/500/600/700.
+   Brakujące litery ISO 233 (ḍ ḏ ḫ ṯ ẓ ʿ ʾ) i strzałki bierze z rodziny Noto Sans (stos --font-sans). */
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Chivo';
   font-style: normal;
-  font-weight: 100 500;
+  font-weight: 400;
   font-display: swap;
-  src: url(../fonts/archivo-400.woff2) format('woff2');
+  src: url(../fonts/chivo-400.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Chivo';
   font-style: normal;
-  font-weight: 600 900;
+  font-weight: 500;
   font-display: swap;
-  src: url(../fonts/archivo-700.woff2) format('woff2');
+  src: url(../fonts/chivo-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/chivo-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/chivo-700.woff2) format('woff2');
 }

@@ -8435,7 +8435,7 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
   .about-cite { font-size: 1rem; }
   .about-cite, .cal-card .cal-warning, .cal-card p, .cal-variants-divergence, .ecl-featured p,
   .history-empty-instruction, .meth-body, .meth-body2, .meth-note, .meth-warning, .intro-steps li, .intro-step {
-    font-family: 'Archivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
+    font-family: 'Chivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
   }
 }
 
@@ -8477,7 +8477,7 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
    w monospace, szare wypełnienie pól, ciemniejsze placeholdery. Mono zostaje dla wyników.
    ============================================================ */
 :root {
-  --font-sans: 'Archivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
+  --font-sans: 'Chivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
   --field-bg: #ecece8;   /* wypełnienie pól (jak kField w aplikacji) */
   --hint: #6b6b6b;       /* placeholder: 5,0:1 na wypełnieniu pola */
 }
@@ -8728,3 +8728,12 @@ pre, code, kbd, samp { font-family: var(--font-code); }
   color: var(--ink-600);
 }
 .about-foot .about-ver[hidden] { display: none; }
+
+/* Chivo jest nieco szerszy niż Archivo: placeholder miesiąca i dolny pasek na telefonie */
+@media (min-width: 601px) {
+  #from-month { padding-inline-end: 1.6em; padding-inline-start: 8px; }
+  .refine-input::placeholder { font-size: 0.8125rem; }
+}
+@media (max-width: 600px) {
+  .page-nav a { font-size: 0.75rem !important; }
+}

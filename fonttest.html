@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>kalkal — test czcionek</title>
+<link rel="stylesheet" href="css/fonts.css?v=3">
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:16px;background:#fff;color:#000;max-width:760px}
+h1{font-size:18px;margin:0 0 12px}
+.row{border-top:1px solid #999;padding:8px 0}
+.s{font-size:34px;line-height:1.2;margin:2px 0;white-space:nowrap;overflow:hidden}
+small{color:#444;display:block}
+pre{background:#eee;padding:8px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+</style></head><body>
+<h1>Test czcionek kalkal</h1>
+<p>Cztery wiersze pisane tym samym tekstem. Jeśli wiersze 1 i 2 (Chivo i Chivo 700) wyglądają jak wiersz 4 (Helvetica), Twoja przeglądarka podmienia czcionkę strony.</p>
+<div class="row"><small>1. Chivo 400 (plik ze strony)</small><div class="s" style="font-family:'Chivo';font-weight:400">Hijri 836 Year Rag Gy 1445 ąęł</div></div>
+<div class="row"><small>2. Chivo 700 (plik ze strony)</small><div class="s" style="font-family:'Chivo';font-weight:700">Hijri 836 Year Rag Gy 1445 ąęł</div></div>
+<div class="row"><small>3. Noto Sans (zapas)</small><div class="s" style="font-family:'Noto Sans';font-weight:400">Hijri 836 Year Rag Gy 1445 ąęł</div></div>
+<div class="row"><small>4. Helvetica / system</small><div class="s" style="font-family:Helvetica,Arial,sans-serif;font-weight:400">Hijri 836 Year Rag Gy 1445 ąęł</div></div>
+<div class="row"><small>5. Courier (żeby było widać, że przeglądarka w ogóle zmienia krój)</small><div class="s" style="font-family:'Courier New',monospace">Hijri 836 Year Rag Gy 1445 ąęł</div></div>
+<p>Wynik pomiaru (skopiuj i wklej do rozmowy):</p>
+<pre id="out">liczę…</pre>
+<script>
+(async function(){
+  var o=[];function p(s){o.push(s)}
+  p('UA: '+navigator.userAgent);
+  try{await document.fonts.load("400 20px Chivo");await document.fonts.load("700 20px Chivo");}catch(e){p('load error '+e)}
+  p('Chivo 400 check: '+document.fonts.check("400 20px Chivo")+', 700: '+document.fonts.check("700 20px Chivo"));
+  var f=[];document.fonts.forEach(function(x){if(/Chivo/.test(x.family))f.push(x.family+' '+x.weight+' '+x.status)});
+  p('FontFace: '+f.join('; '));
+  var c=document.createElement('canvas').getContext('2d');
+  function w(font){c.font=font;return c.measureText('Hijri 836 Year Rag Gy 1445').width.toFixed(1)}
+  var chivo=w('400 34px Chivo'),noto=w("400 34px 'Noto Sans'"),helv=w('400 34px Helvetica'),cour=w("400 34px 'Courier New'"),fb=w('400 34px sans-serif');
+  p('szerokość próbki (px): Chivo='+chivo+' NotoSans='+noto+' Helvetica='+helv+' Courier='+cour+' sans-serif='+fb);
+  p('Chivo różni się od Helvetica: '+(chivo!==helv)+'; Courier różni się od Helvetica: '+(cour!==helv));
+  var el=document.querySelector('.s');p('computed font-family wiersza 1: '+getComputedStyle(el).fontFamily);
+  document.getElementById('out').textContent=o.join('\n');
+})();
+</script></body></html>

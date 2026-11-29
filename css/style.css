@@ -8423,7 +8423,7 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
   .about-cite { font-size: 1rem; }
   .about-cite, .cal-card .cal-warning, .cal-card p, .cal-variants-divergence, .ecl-featured p,
   .history-empty-instruction, .meth-body, .meth-body2, .meth-note, .meth-warning, .intro-steps li, .intro-step {
-    font-family: 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
+    font-family: 'Archivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
   }
 }
 
@@ -8457,4 +8457,125 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
     column-gap: 0.75em !important;
     font-size: 0.9375rem !important;
   }
+}
+
+/* ============================================================
+   Formularz konwertera w kroju aplikacji mobilnej (Archivo)
+   Odpowiednik zmian z flutter_app (2026-11-29): etykiety i pola w sans zamiast wersalików
+   w monospace, szare wypełnienie pól, ciemniejsze placeholdery. Mono zostaje dla wyników.
+   ============================================================ */
+:root {
+  --font-sans: 'Archivo', 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
+  --field-bg: #ecece8;   /* wypełnienie pól (jak kField w aplikacji) */
+  --hint: #6b6b6b;       /* placeholder: 5,0:1 na wypełnieniu pola */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --field-bg: #2a2a26; --hint: #9c9c94; }
+}
+:root[data-theme="dark"] { --field-bg: #2a2a26; --hint: #9c9c94; }
+html[data-display="eink"] { --field-bg: transparent; --hint: #444; }
+
+/* Etykiety: zwykłe zdanie, bez wersalików i rozstrzelenia */
+.form-label,
+.converter-form .form-field--cal .form-label,
+.refine-label,
+.converter-form .to-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-data);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-700);
+}
+.refine-label::after { content: none; }
+
+/* Pola: wypełnione, z grubym spodem; wpisana wartość pogrubiona */
+.converter-card .input-cal,
+.converter-form .input-cal,
+.to-calendar-input,
+.converter-form .to-calendar-input,
+.converter-card .input-num,
+.converter-form .refine-input,
+#from-month {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-900);
+  background-color: var(--field-bg);
+  border-block-end: 2px solid var(--brut-ink);
+  padding-inline: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.converter-card .input-cal:focus,
+.to-calendar-input:focus,
+.converter-card .input-num:focus,
+.converter-form .refine-input:focus {
+  background-color: var(--field-bg);
+}
+/* Rozmiary: nazwy kalendarzy 1 rem, wartości liczbowe wg skali aplikacji */
+.converter-card .input-cal,
+.converter-form .input-cal,
+.to-calendar-input,
+.converter-form .to-calendar-input { font-size: 1rem; padding-inline-end: 2em; background-position: right 10px center; }
+.converter-card .input-num { font-size: 1.4rem; }
+.converter-form .refine-input { font-size: 1rem; }
+#from-month { padding-inline-end: 2em; background-position: right 10px center; }
+
+/* Placeholdery: ciemniejsze, ze słowami (jak w aplikacji) */
+.input-num::placeholder,
+.refine-input::placeholder {
+  font-family: var(--font-sans);
+  color: var(--hint);
+  font-weight: 400;
+  opacity: 1;
+}
+.refine-input::placeholder { font-size: 0.9375rem; }
+
+/* Epoka (AD / p.n.e.) i link „about … calendar” w tym samym kroju */
+.era-select { font-family: var(--font-sans); }
+.cal-desc-link {
+  font-family: var(--font-sans);
+  font-size: var(--text-data);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Desktop: długie nazwy („AD (Julian→Gregorian)", „— whole year") muszą się zmieścić w wąskiej karcie */
+@media (min-width: 601px) {
+  .converter-card .input-cal,
+  .converter-form .input-cal,
+  .to-calendar-input,
+  .converter-form .to-calendar-input { font-size: 0.9375rem; padding-inline-end: 1.9em; }
+  #from-month { padding-inline-end: 1.9em; }
+  .converter-form .refine-input { font-size: 0.9375rem; }
+  .refine-input::placeholder { font-size: 0.875rem; }
+}
+
+/* Telefon: wcześniejsze reguły kart (01 FROM…) wymuszają monospace i przezroczyste tło przez !important */
+@media (max-width: 600px) {
+  .input-cal,
+  .input-num,
+  .refine-input,
+  .to-calendar-input {
+    font-family: var(--font-sans) !important;
+    background: var(--field-bg) !important;
+    padding: 0.3em 10px 0.2em !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+  .input-cal,
+  .to-calendar-input { font-size: 1.1rem !important; padding-inline-end: 2em !important; background-position: right 10px center !important; }
+  .form-field--year .input-num,
+  .refine-field:nth-child(2) .refine-input {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+  }
+  .input-cal:focus,
+  .input-num:focus,
+  .refine-input:focus,
+  .to-calendar-input:focus { background: var(--field-bg) !important; }
+  .refine-field:first-child .refine-input { padding-inline-end: 2em !important; }
 }

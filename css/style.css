@@ -4979,7 +4979,11 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 .page-nav a.active {
   color: var(--brut-surface);
   background: transparent;
-  border-block-end: 2px solid var(--brut-surface);
+  /* Kreska biegnie dokładnie pod słowem (nie pod pudełkiem z paddingiem,
+     które przesuwało ją względem pozycji menu). */
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
 }
 
 /* Prose content */
@@ -8598,4 +8602,29 @@ pre, code, kbd, samp { font-family: var(--font-code); }
 /* Telefon: w Archivo wersaliki są szersze niż w monospace — dolny pasek bez wersalików, żeby „Methodology" się mieścił */
 @media (max-width: 600px) {
   .page-nav a { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.75rem !important; }
+}
+
+/* Wybór z selektora kroju (aspektilo, kalkal-kroj-ux, 2026-11-29): półgruba waga wartości i roku wyniku */
+.converter-card .input-cal,
+.converter-form .input-cal,
+.to-calendar-input,
+.converter-form .to-calendar-input,
+.converter-card .input-num,
+.converter-form .refine-input,
+#from-month { font-weight: 500; }
+.result-panel .result-main { font-weight: 600; }
+@media (max-width: 600px) {
+  .input-cal,
+  .input-num,
+  .refine-input,
+  .to-calendar-input,
+  .form-field--year .input-num,
+  .refine-field:nth-child(2) .refine-input { font-weight: 500 !important; }
+  /* Dolny pasek bez ikon: same podpisy */
+  .page-nav a::before { content: none !important; display: none !important; }
+  .page-nav a { min-height: 56px !important; font-size: 0.8125rem !important; font-weight: 500 !important; }
+  body { padding-bottom: 56px; }
+}
+@media (display-mode: standalone) and (max-width: 600px) {
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
 }

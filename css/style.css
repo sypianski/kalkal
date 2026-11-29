@@ -8579,3 +8579,23 @@ html[data-display="eink"] { --field-bg: transparent; --hint: #444; }
   .to-calendar-input:focus { background: var(--field-bg) !important; }
   .refine-field:first-child .refine-input { padding-inline-end: 2em !important; }
 }
+
+/* ============================================================
+   Archivo w całym interfejsie (decyzja 2026-11-29: strona wygląda jak aplikacja)
+   --brut-mono i --font-mono to nazwy historyczne; od teraz wskazują krój bezszeryfowy.
+   Prawdziwy monospace zostaje tylko w blokach kodu (--font-code).
+   ============================================================ */
+:root {
+  --font-code: 'Noto Sans Mono', 'Menlo', 'Courier New', monospace;
+  --brut-mono: var(--font-sans);
+  --font-mono: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.cal-formula-code,
+.cal-formula-code code,
+pre, code, kbd, samp { font-family: var(--font-code); }
+
+/* Telefon: w Archivo wersaliki są szersze niż w monospace — dolny pasek bez wersalików, żeby „Methodology" się mieścił */
+@media (max-width: 600px) {
+  .page-nav a { text-transform: none !important; letter-spacing: 0 !important; font-size: 0.75rem !important; }
+}

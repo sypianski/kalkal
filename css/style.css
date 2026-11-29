@@ -581,7 +581,7 @@ html[dir="rtl"] .site-title {
   margin-block-end: var(--space-2xl);
   padding: var(--space-lg) var(--space-xl);
   background: var(--parchment-100);
-  border: 4px solid var(--brut-ink, var(--ink-900));
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 6px 6px 0 var(--brut-shadow));
 }
@@ -1814,7 +1814,7 @@ html[dir="rtl"] .btn-convert:hover svg {
   font-weight: 900;
   color: var(--brut-ink, var(--ink-900));
   background: var(--brut-surface, var(--parchment-100));
-  border: 4px solid var(--brut-ink, var(--ink-900));
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   box-shadow: 6px 6px 0 var(--brut-shadow));
   padding: var(--space-lg) var(--space-xl);
   line-height: 1.7;
@@ -2328,7 +2328,7 @@ html[dir="rtl"] .ecl-table tr.notable td:first-child {
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-block-start: 3px solid var(--brut-ink);
+  border-block-start: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
 }
 
 .astro-hints {
@@ -2844,7 +2844,7 @@ html[dir="rtl"] .bridge-arrow {
 
 .copy-box {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   overflow: hidden;
@@ -2907,7 +2907,7 @@ html[dir="rtl"] .bridge-arrow {
 
 .copy-box-body {
   padding: var(--space-md) var(--space-xl);
-  border-block-start: 3px solid var(--brut-ink);
+  border-block-start: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
 }
 
 .copy-box-body.hidden {
@@ -2931,7 +2931,7 @@ html[dir="rtl"] .bridge-arrow {
 
 .copy-box-square {
   background: transparent;
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   cursor: pointer;
   padding: 0;
   flex: 0 0 1.6em;
@@ -3498,7 +3498,7 @@ html[dir="rtl"] .history-actions {
 /* ---- Intro Card (welcome state, shown before first conversion) ---- */
 
 .intro-card {
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   box-shadow: 8px 8px 0 var(--brut-shadow);
   background: var(--parchment-100);
   padding: var(--space-lg) var(--space-xl);
@@ -3703,7 +3703,7 @@ html[dir="rtl"] .history-actions {
 /* Brutalist install banner */
 .install-banner {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
 }
@@ -3940,14 +3940,14 @@ body[data-page="calendars"] .main-content--prose {
 /* ---- Left card: dense control panel ---- */
 .converter-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
 }
 
 .refine-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   padding: var(--space-lg) var(--space-xl);
@@ -4151,7 +4151,7 @@ body[data-page="calendars"] .main-content--prose {
 /* ---- Right card: spacious result display ---- */
 .result-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   margin-block-start: 0;
@@ -4160,7 +4160,7 @@ body[data-page="calendars"] .main-content--prose {
 /* Breakdown card */
 .breakdown-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
 }
@@ -4206,7 +4206,7 @@ body[data-page="calendars"] .main-content--prose {
 /* Target calendar field (brutalist) */
 .to-calendar-field {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   padding: var(--space-md) var(--space-xl);
@@ -4228,7 +4228,7 @@ body[data-page="calendars"] .main-content--prose {
 .contextual-card,
 .outofera-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
 }
@@ -4248,7 +4248,7 @@ body[data-page="calendars"] .main-content--prose {
 
 .astro-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   padding: 0;
@@ -4359,7 +4359,7 @@ body[data-page="calendars"] .main-content--prose {
 .result-panel .result-variant-bar .variant-btn {
   font-family: var(--brut-mono);
   text-transform: uppercase;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   font-weight: 700;
 }
@@ -4441,7 +4441,7 @@ html[dir="rtl"] body .copy-btn {
 .result-eclipse {
   border-radius: 0;
   background: var(--brut-ink);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
 }
 
 .result-eclipse::before {
@@ -4500,7 +4500,7 @@ html[dir="rtl"] body .copy-btn {
 .ecl-map-page svg.map {
   max-width: 100%;
   width: 100%;
-  border: 4px solid var(--brut-ink);
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   margin: 0;
 }
 
@@ -4537,7 +4537,7 @@ html[dir="rtl"] body .copy-btn {
   font-family: var(--brut-mono);
   font-size: 0.75rem;
   color: var(--brut-muted);
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   padding: 0.8rem 1rem;
   margin: var(--space-md) 0;
   max-width: 100%;
@@ -4568,7 +4568,7 @@ html[dir="rtl"] body .copy-btn {
 
 .ecl-stat-tile {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 4px 4px 0 var(--brut-shadow);
   padding: 0.8rem 1rem 0.6rem;
@@ -4586,7 +4586,7 @@ html[dir="rtl"] body .copy-btn {
 
 .ecl-century-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 6px 6px 0 var(--brut-shadow);
   margin-block-end: var(--space-lg);
@@ -4596,7 +4596,7 @@ html[dir="rtl"] body .copy-btn {
   background: transparent;
   color: var(--brut-ink);
   border-radius: 0;
-  border-block-end: 3px solid var(--brut-ink);
+  border-block-end: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   font-weight: 900;
   font-family: var(--brut-mono);
   text-transform: uppercase;
@@ -4607,7 +4607,7 @@ html[dir="rtl"] body .copy-btn {
 .ecl-table th {
   background: var(--brut-bg);
   color: var(--brut-ink);
-  border-bottom: 2px solid var(--brut-ink);
+  border-bottom: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   font-weight: 900;
   font-family: var(--brut-mono);
   letter-spacing: 0.08em;
@@ -4615,7 +4615,7 @@ html[dir="rtl"] body .copy-btn {
 }
 
 .ecl-table td {
-  border-bottom: 2px solid var(--brut-ink);
+  border-bottom: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   padding: 0.5rem 0.7rem;
 }
 
@@ -4650,7 +4650,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 
 .ecl-type-badge[data-type="T"] {
   color: var(--brut-surface);
-  background: var(--brut-ink);
+  background: var(--tag-bg, var(--brut-ink));
   border-color: var(--brut-ink);
 }
 
@@ -4690,7 +4690,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 .ecl-featured {
   background: var(--brut-surface);
   border-radius: 0;
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-inline-start: 1px solid var(--brut-accent);
 }
 
@@ -4710,7 +4710,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.7rem;
-  border-top: 3px solid var(--brut-ink);
+  border-top: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   padding-top: var(--space-md);
 }
 
@@ -4721,7 +4721,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .ecl-map-wrap {
-  border: 4px solid var(--brut-ink);
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   background: var(--brut-surface);
 }
@@ -4758,7 +4758,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 
 .astro-btn {
   border-radius: 0;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -4773,7 +4773,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 
 .astro-pill {
   border-radius: 0;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
 }
 
 .astro-pill .astro-btn {
@@ -4843,7 +4843,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 /* History */
 .history-panel {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 8px 8px 0 var(--brut-shadow);
   padding: 0;
@@ -4905,7 +4905,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 
 /* Autocomplete dropdown */
 .cal-suggestions {
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
   background: var(--brut-surface);
@@ -4989,7 +4989,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 /* Prose content */
 .cal-card {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 6px 6px 0 var(--brut-shadow);
   padding: var(--space-lg) var(--space-lg);
@@ -5028,13 +5028,13 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .cal-type {
-  background: var(--brut-ink);
+  background: var(--tag-bg, var(--brut-ink));
   color: var(--brut-surface);
 }
 
 .cal-toc {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   border-inline-start: 1px solid var(--brut-ink);
   padding: var(--space-lg) var(--space-xl);
@@ -5123,13 +5123,13 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .cal-card .cal-months {
-  border-block-start: 3px solid var(--brut-ink);
+  border-block-start: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   padding-block-start: var(--space-md);
   margin-block-start: var(--space-md);
 }
 
 .cal-seasons {
-  border-block-start: 3px solid var(--brut-ink);
+  border-block-start: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   padding-block-start: var(--space-md);
   margin-block-start: var(--space-md);
 }
@@ -5165,7 +5165,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .cal-variants {
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
 }
 
 .cal-variants th {
@@ -5176,7 +5176,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .cal-variants td {
-  border-block-end: 2px solid var(--brut-ink);
+  border-block-end: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   font-weight: 700;
 }
 
@@ -5187,7 +5187,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
   font-weight: 900;
   color: var(--brut-ink);
   background: var(--brut-surface, var(--parchment-100));
-  border: 4px solid var(--brut-ink);
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   box-shadow: 6px 6px 0 var(--brut-shadow);
   padding: var(--space-lg) var(--space-xl);
   margin-block-end: var(--space-md);
@@ -5197,7 +5197,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 
 .meth-section {
   background: var(--brut-surface);
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 6px 6px 0 var(--brut-shadow);
   padding: var(--space-lg) var(--space-lg);
@@ -5254,7 +5254,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 /* dividers hidden globally in prose pages via .main-content--prose .divider { display: none } */
 
 .meth-coverage {
-  border: 3px solid var(--brut-ink);
+  border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
 }
 
 .meth-coverage th {
@@ -5278,7 +5278,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 }
 
 .meth-coverage td {
-  border-block-end: 2px solid var(--brut-ink);
+  border-block-end: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   font-family: var(--brut-mono);
 }
 
@@ -5319,7 +5319,7 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
   color: var(--brut-ink);
   text-decoration: none;
   background: transparent;
-  border-block-end: 2px solid var(--brut-ink);
+  border-block-end: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   padding: 0;
   display: inline;
   font-weight: 700;
@@ -5462,13 +5462,13 @@ html[dir="rtl"] body .ecl-table tr.notable td:first-child {
 /* Brutalist dynasty overrides */
 .dyn-table th {
   font-family: var(--brut-mono);
-  border-block-end: 4px solid var(--brut-ink);
+  border-block-end: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   font-weight: 900;
   letter-spacing: 0.08em;
 }
 
 .dyn-table td {
-  border-block-end: 2px solid var(--brut-ink);
+  border-block-end: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
 }
 
 .dyn-name {
@@ -6234,7 +6234,7 @@ body {
   .refine-field,
   .to-calendar-field {
     background: var(--parchment-100) !important;
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
     padding: 22px 18px 16px !important;
     margin: 0 !important;
@@ -6252,7 +6252,7 @@ body {
     position: absolute;
     top: 0;
     inset-inline-end: 0;
-    background: var(--brut-ink);
+    background: var(--tag-bg, var(--brut-ink));
     color: var(--brut-surface);
     font-family: var(--brut-mono);
     font-size: 0.52rem;
@@ -6288,12 +6288,12 @@ body {
     order: 0 !important;
     display: flex !important;
     align-items: center !important;
-    background: var(--brut-ink) !important;
-    color: var(--brut-surface) !important;
+    background: var(--title-bg, var(--brut-ink)) !important;
+    color: var(--title-fg, var(--brut-surface)) !important;
     min-height: 58px !important;
     padding: 0 1.3em !important;
     margin: 0 !important;
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
     width: 100% !important;
     box-sizing: border-box !important;
@@ -6305,14 +6305,14 @@ body {
     font-weight: 800 !important;
     letter-spacing: 0.18em !important;
     text-transform: uppercase !important;
-    color: var(--brut-surface) !important;
+    color: var(--title-fg, var(--brut-surface)) !important;
     line-height: 1 !important;
   }
   #history-empty-instruction {
     order: 0 !important;
     margin: 0 !important;
     padding: 22px 18px 16px !important;
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
     width: 100% !important;
     box-sizing: border-box !important;
@@ -6396,7 +6396,7 @@ body {
 
   /* Autocomplete dropdown — appended to body, positioned via JS */
   .cal-suggestions {
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
   }
 
@@ -6426,7 +6426,7 @@ body {
     background: var(--brut-ink) !important;
     padding: 8px 12px !important;
     margin: 0 !important;
-    border: 2px solid var(--brut-ink) !important;
+    border: var(--bw2, 2px) solid var(--frame, var(--brut-ink)) !important;
   }
 
   /* ---- CONVERT: inverted climax slab ---- */
@@ -6450,7 +6450,7 @@ body {
     text-transform: uppercase !important;
     color: var(--brut-surface) !important;
     background: var(--brut-ink) !important;
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow), inset 0 0 0 2px var(--brut-ink) !important;
     padding: 0 1.3em !important;
     gap: 0 !important;
@@ -6471,7 +6471,7 @@ body {
   /* ---- RESULT: headline slab ---- */
   .result-panel {
     background: var(--parchment-100) !important;
-    border: 3px solid var(--brut-ink) !important;
+    border: var(--bw3, 3px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 6px 6px 0 var(--brut-shadow) !important;
     margin: 6px 0 0 0 !important;
     padding: 0 !important;
@@ -6544,7 +6544,7 @@ body {
     letter-spacing: 0.18em !important;
     color: var(--brut-ink) !important;
     background: transparent !important;
-    border-top: 2px solid var(--brut-ink) !important;
+    border-top: var(--bw2, 2px) solid var(--frame, var(--brut-ink)) !important;
     padding-top: 6px !important;
     margin-top: 6px !important;
     display: inline-block !important;
@@ -6587,7 +6587,7 @@ body {
     letter-spacing: 0.16em !important;
     background: var(--brut-surface) !important;
     color: var(--brut-ink) !important;
-    border: 2px solid var(--brut-ink) !important;
+    border: var(--bw2, 2px) solid var(--frame, var(--brut-ink)) !important;
     border-radius: 0 !important;
     padding: 8px !important;
   }
@@ -6605,7 +6605,7 @@ body {
 
   /* ---- Astro card: collapsed toggle styled like Convert button ---- */
   .astro-card {
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
     margin: 0 !important;
     max-width: 100% !important;
@@ -6630,7 +6630,7 @@ body {
   /* ---- History panel: collapsed header styled like Convert button ---- */
   .history-panel {
     margin: 0 !important;
-    border: 2.5px solid var(--brut-ink) !important;
+    border: var(--bw25, 2.5px) solid var(--frame, var(--brut-ink)) !important;
     box-shadow: 5px 5px 0 var(--brut-shadow) !important;
     background: var(--parchment-100) !important;
     padding: 0 !important;
@@ -6945,7 +6945,7 @@ body {
 
 .meth-toc {
   background: var(--parchment-100);
-  border: 4px solid var(--brut-ink, var(--ink-900));
+  border: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
   box-shadow: 6px 6px 0 var(--brut-shadow));
   margin-block-end: var(--space-2xl);
@@ -7418,7 +7418,7 @@ body {
   align-items: center;
   gap: 0.45em;
   padding: 0.35rem 0.7rem;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   background: var(--brut-surface);
   color: var(--brut-ink);
   font-family: var(--font-mono);
@@ -7445,7 +7445,7 @@ body {
   .tile-tabs:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
-    border: 3px solid var(--brut-ink);
+    border: var(--bw3, 3px) solid var(--frame, var(--brut-ink));
     background: var(--brut-surface);
     box-shadow: 8px 8px 0 var(--brut-shadow);
   }
@@ -7524,7 +7524,7 @@ body[data-page="calendars"] .cal-group-heading {
   font-size: 1rem;
   letter-spacing: 0.12em;
   padding: 0.35em 0;
-  border-block-end: 4px solid var(--brut-ink);
+  border-block-end: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
   margin-block: var(--space-2xl) var(--space-md);
 }
 body[data-page="calendars"] .cal-group-heading:first-of-type { margin-block-start: 0; }
@@ -7543,7 +7543,7 @@ body[data-page="calendars"] .cal-formula-heading {
   cursor: pointer;
   list-style: none;
   padding: 0.6rem 0.9rem;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   background: var(--brut-surface);
   color: var(--brut-ink);
   font-size: 0.78rem;
@@ -7570,7 +7570,7 @@ body[data-page="settings"] .settings-example {
 body[data-page="settings"] .settings-variants {
   display: flex;
   flex-direction: column;
-  border-block-start: 2px solid var(--brut-ink);
+  border-block-start: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
 }
 body[data-page="settings"] .settings-variant {
   appearance: none;
@@ -7597,7 +7597,7 @@ body[data-page="settings"] .settings-radio {
   width: 1rem;
   height: 1rem;
   margin-block-start: 0.15rem;
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   border-radius: 50%;
   background: var(--brut-surface);
 }
@@ -7695,7 +7695,7 @@ body[data-page="methodology"] .meth-toc-title { cursor: pointer; }
   body[data-page="methodology"] .meth-section {
     background: transparent;
     border: 0;
-    border-block-start: 4px solid var(--brut-ink);
+    border-block-start: var(--bw4, 4px) solid var(--frame, var(--brut-ink));
     border-radius: 0;
     box-shadow: none;
     padding: 22px 0 0;
@@ -7951,7 +7951,7 @@ body[data-page="dynasties"] .cal-group-count { color: var(--text-on-black); } /*
   font-weight: 700;
   color: var(--brut-ink);
   background: var(--brut-surface);
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   padding: 0.55em 0.9em;
   cursor: pointer;
   text-align: left;
@@ -8046,7 +8046,11 @@ input:focus-visible,
     --brut-ink: #ecece6;
     --brut-accent: #ecece6;
     --brut-border: #ecece6;
-    --brut-shadow: #3a3a35;
+    --brut-shadow: transparent;
+    --bw2: 1px; --bw25: 1px; --bw3: 1px; --bw4: 2px; --frame: #77776f;
+    --border-subtle: 1px solid #77776f; --border-strong: 2px solid #77776f;
+    --tag-bg: #b4b4ac; --title-bg: var(--brut-surface); --title-fg: var(--brut-ink);
+    --brut-signal: #5b73ff; --brut-signal-dark: #4a60f0; --on-signal: #0a0f33;
     --brut-muted: #b4b4ac;
     --brut-dim: #a4a49c;
     --text-muted: #a8a8a0;
@@ -8069,7 +8073,11 @@ input:focus-visible,
   --brut-ink: #ecece6;
   --brut-accent: #ecece6;
   --brut-border: #ecece6;
-  --brut-shadow: #3a3a35;
+  --brut-shadow: transparent;
+  --bw2: 1px; --bw25: 1px; --bw3: 1px; --bw4: 2px; --frame: #77776f;
+  --border-subtle: 1px solid #77776f; --border-strong: 2px solid #77776f;
+  --tag-bg: #b4b4ac; --title-bg: var(--brut-surface); --title-fg: var(--brut-ink);
+  --brut-signal: #5b73ff; --brut-signal-dark: #4a60f0; --on-signal: #0a0f33;
   --brut-muted: #b4b4ac;
   --brut-dim: #a4a49c;
   --text-muted: #a8a8a0;
@@ -8091,13 +8099,13 @@ input:focus-visible,
   :root:not([data-theme="light"]) .page-nav {
     --brut-ink: #000; --brut-surface: #fff; --text-on-black: #b0b0b0; --text-muted: #b0b0b0;
   }
-  :root:not([data-theme="light"]) .site-header { border-block-end: 1px solid #3a3a35; }
+  :root:not([data-theme="light"]) .site-header { border-block-end: 1px solid #3a3a35; --brut-ink: #1d1d1a; }
 }
 :root[data-theme="dark"] .site-header,
 :root[data-theme="dark"] .page-nav {
   --brut-ink: #000; --brut-surface: #fff; --text-on-black: #b0b0b0; --text-muted: #b0b0b0;
 }
-:root[data-theme="dark"] .site-header { border-block-end: 1px solid #3a3a35; }
+:root[data-theme="dark"] .site-header { border-block-end: 1px solid #3a3a35; --brut-ink: #1d1d1a; }
 
 /* Pory roku: jednobarwnie (kolor niósł tylko ozdobę, a w trybie nocnym gubił kontrast) */
 .cal-season-band { border-color: var(--line-strong); }
@@ -8300,7 +8308,7 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
   font-weight: 700;
   color: var(--brut-ink);
   background: var(--brut-surface);
-  border: 2px solid var(--brut-ink);
+  border: var(--bw2, 2px) solid var(--frame, var(--brut-ink));
   border-radius: 0;
 }
 .era-select[hidden] { display: none; }

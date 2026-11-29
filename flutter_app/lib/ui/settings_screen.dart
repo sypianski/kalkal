@@ -164,12 +164,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(I18n.t(_lang, headingKey).toUpperCase(),
-                                style: mono(11,
+                                style: mono(kTsMeta,
                                     weight: FontWeight.w800,
                                     letterSpacing: 1.2)),
                             const SizedBox(height: 4),
                             Text(_variantName(current),
-                                style: mono(12.5, color: kSignal)),
+                                style: mono(kTsMeta, color: kSignal)),
                           ],
                         ),
                       ),
@@ -202,11 +202,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(I18n.t(_lang, headingKey).toUpperCase(),
-                  style: mono(12, weight: FontWeight.w800, letterSpacing: 1.8)),
+                  style: mono(kTsMeta, weight: FontWeight.w800, letterSpacing: 1.8)),
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 12),
                 child: Text(I18n.t(_lang, descKey),
-                    style: mono(13, color: kInk600, height: 1.45)),
+                    style: mono(kTsBody, color: kInk600, height: 1.45)),
               ),
               _variantList(calId, afterPick: () => Navigator.of(ctx).pop()),
             ],
@@ -252,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(tpl.replaceAll('{m}', m),
-          style: mono(12, weight: FontWeight.w700, color: kSignal, height: 1.4)),
+          style: mono(kTsMeta, weight: FontWeight.w700, color: kSignal, height: 1.4)),
     );
   }
 
@@ -268,19 +268,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(name, style: mono(13.6, weight: FontWeight.w700, height: 1.5)),
+        Text(name, style: mono(kTsBody, weight: FontWeight.w700, height: 1.5)),
         if (desc.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(desc,
-                style: mono(wide ? 12.8 : 14, color: kInk700, height: 1.5)),
+                style: sans(wide ? 12.8 : kTsMeta, color: kInk700, height: 1.5)),
           ),
       ],
     );
     final ex = example == null
         ? null
         : Text(example,
-            style: mono(12, weight: FontWeight.w700, color: kSignal));
+            style: mono(kTsMeta, weight: FontWeight.w700, color: kSignal));
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -341,16 +341,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 9.6),
             child: Text(heading.toUpperCase(),
-                style: mono(wide ? 10.4 : 11.5,
+                style: mono(wide ? 10.4 : kTsCaption,
                     weight: FontWeight.w700,
-                    color: kInk400,
+                    color: kInk600,
                     letterSpacing: 1.25)),
           ),
           if (desc != null && desc.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(desc,
-                  style: mono(wide ? 12.8 : 14, color: kInk500, height: 1.5)),
+                  style: sans(wide ? 12.8 : kTsMeta, color: kInk600, height: 1.5)),
             ),
           child,
         ],
@@ -371,8 +371,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         child: Text(
           label,
-          style: mono(wide ? 11.2 : 14.4,
-              weight: FontWeight.w600, color: active ? kWhite : kInk500),
+          style: mono(wide ? 11.2 : kTsMeta,
+              weight: FontWeight.w600, color: active ? kWhite : kInk600),
         ),
       ),
     );

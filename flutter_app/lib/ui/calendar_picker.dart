@@ -113,7 +113,7 @@ class _GroupSection extends StatelessWidget {
               quarterTurns: 3,
               child: Text(
                 label.toUpperCase(),
-                style: mono(9,
+                style: mono(kTsCaption,
                     weight: FontWeight.w700,
                     color: kInk600,
                     letterSpacing: 1.5),
@@ -153,7 +153,7 @@ class _PickerItem extends StatelessWidget {
         alignment: Alignment.centerLeft,
         child: Text(
           label,
-          style: mono(14,
+          style: mono(kTsBody,
               weight: active ? FontWeight.w700 : FontWeight.w500,
               color: active ? kWhite : kInk),
         ),

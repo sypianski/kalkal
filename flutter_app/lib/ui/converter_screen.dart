@@ -160,7 +160,7 @@ class ConverterScreenState extends State<ConverterScreen> {
     final folded = _hasResult && _formCollapsed;
     const gap = SizedBox(height: 14);
 
-    return ListView(
+    final list = ListView(
       controller: _scroll,
       padding: const EdgeInsets.fromLTRB(10, 10, 10, 20),
       children: [
@@ -168,8 +168,6 @@ class ConverterScreenState extends State<ConverterScreen> {
         if (!folded) ...[
           _phoneForm(),
           if (_error != null) ...[gap, _errorStrip()],
-          gap,
-          ConvertButton(label: I18n.t(_lang, 'convert'), onPressed: _convert),
         ],
         if (_out != null) ...[
           gap,
@@ -202,6 +200,18 @@ class ConverterScreenState extends State<ConverterScreen> {
         ],
       ],
     );
+    if (folded) return list;
+    // CONVERT is pinned above the nav bar: with the larger type scale (or a
+    // large system font) the form no longer fits above the fold on first run.
+    return Column(
+      children: [
+        Expanded(child: list),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
+          child: ConvertButton(label: I18n.t(_lang, 'convert'), onPressed: _convert),
+        ),
+      ],
+    );
   }
 
   // Black slab with the app title — #mobile-title-box.
@@ -223,12 +233,12 @@ class ConverterScreenState extends State<ConverterScreen> {
     final wide = isWide(context);
     return Container(
       decoration: slabDecoration(shadow: 4),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(wide ? 16 : 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (withDesc) ...[
-            Text(I18n.t(_lang, 'introDesc'), style: mono(11.5, height: 1.5)),
+            Text(I18n.t(_lang, 'introDesc'), style: sans(kTsBody, height: 1.5)),
             const SizedBox(height: 12),
           ],
           Container(
@@ -242,23 +252,23 @@ class ConverterScreenState extends State<ConverterScreen> {
               children: [
                 for (var i = 1; i <= 3; i++)
                   Padding(
-                    padding: EdgeInsets.only(bottom: i < 3 ? 10 : 0),
+                    padding: EdgeInsets.only(bottom: i < 3 ? (wide ? 10 : 8) : 0),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          width: 24,
-                          height: 24,
+                          width: 26,
+                          height: 26,
                           alignment: Alignment.center,
                           color: wide ? kSignal : kInk,
                           child: Text('$i',
-                              style: mono(12.5,
+                              style: mono(kTsMeta,
                                   weight: FontWeight.w700, color: kWhite)),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(I18n.t(_lang, 'introStep$i'),
-                              style: mono(12.5, height: 1.5, color: kInk700)),
+                              style: sans(kTsMeta, height: 1.45, color: kInk700)),
                         ),
                       ],
                     ),
@@ -276,7 +286,7 @@ class ConverterScreenState extends State<ConverterScreen> {
         padding: const EdgeInsets.only(bottom: 2),
         child: Text(
           I18n.t(_lang, key).toUpperCase(),
-          style: mono(9.5,
+          style: mono(kTsCaption,
               weight: FontWeight.w700, color: kInk600, letterSpacing: 2),
         ),
       );
@@ -381,19 +391,24 @@ class ConverterScreenState extends State<ConverterScreen> {
                     style: mono(16, weight: FontWeight.w700),
                   ),
                 ),
-                Text('▾', style: mono(13, weight: FontWeight.w700)),
+                Text('▾', style: mono(kTsBody, weight: FontWeight.w700)),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 6),
+        // Full-width row ≥ 44 px high (replaces the 6 px gap above it): the
+        // text alone was a ~14 px tap target.
         InkWell(
           onTap: () => widget.onOpenCalendarPage?.call(calId),
-          child: Text(
-            I18n.t(_lang, 'aboutCalendarTpl')
-                .replaceAll('{name}', I18n.calendarName(_lang, calId)),
-            style: mono(10, color: kInk500)
-                .copyWith(decoration: TextDecoration.underline),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.centerLeft,
+            child: Text(
+              I18n.t(_lang, 'aboutCalendarTpl')
+                  .replaceAll('{name}', I18n.calendarName(_lang, calId)),
+              style: sans(kTsMeta, color: kSignal)
+                  .copyWith(decoration: TextDecoration.underline),
+            ),
           ),
         ),
       ],
@@ -454,7 +469,7 @@ class ConverterScreenState extends State<ConverterScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            Text('▾', style: mono(13, weight: FontWeight.w700)),
+            Text('▾', style: mono(kTsBody, weight: FontWeight.w700)),
           ],
         ),
       ),
@@ -490,7 +505,7 @@ class ConverterScreenState extends State<ConverterScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Text(
         _error!.toUpperCase(),
-        style: mono(11,
+        style: mono(kTsMeta,
             weight: FontWeight.w700, color: kWhite, letterSpacing: 1.2),
       ),
     );
@@ -508,8 +523,8 @@ class ConverterScreenState extends State<ConverterScreen> {
 
   Widget _wideLabel(String text) => Text(
         text.toUpperCase(),
-        style: mono(9.5,
-            color: kInk400, weight: FontWeight.w700, letterSpacing: 2.4),
+        style: mono(kTsCaption,
+            color: kInk600, weight: FontWeight.w700, letterSpacing: 2.4),
       );
 
   Widget _wideBuild() {
@@ -624,10 +639,10 @@ class ConverterScreenState extends State<ConverterScreen> {
                 Expanded(
                   child: Text(
                     I18n.calendarName(_lang, calId).toUpperCase(),
-                    style: mono(14, weight: FontWeight.w800, letterSpacing: 1),
+                    style: mono(kTsBody, weight: FontWeight.w800, letterSpacing: 1),
                   ),
                 ),
-                Text('▾', style: mono(12, weight: FontWeight.w700)),
+                Text('▾', style: mono(kTsMeta, weight: FontWeight.w700)),
               ],
             ),
           ),
@@ -641,7 +656,7 @@ class ConverterScreenState extends State<ConverterScreen> {
               I18n.t(_lang, 'aboutCalendarTpl')
                   .replaceAll('{name}', I18n.calendarName(_lang, calId))
                   .toUpperCase(),
-              style: mono(9.5, color: kInk400, letterSpacing: 0.8)
+              style: mono(kTsCaption, color: kSignal, letterSpacing: 0.8)
                   .copyWith(decoration: TextDecoration.underline),
             ),
           ),
@@ -687,7 +702,7 @@ class ConverterScreenState extends State<ConverterScreen> {
               alignment: Alignment.center,
               child: Text(
                 I18n.t(_lang, 'toLabel').toUpperCase(),
-                style: mono(11.5,
+                style: mono(kTsMeta,
                     weight: FontWeight.w700,
                     color: kWhite,
                     letterSpacing: 3.2),
@@ -865,7 +880,7 @@ class ConverterScreenState extends State<ConverterScreen> {
                           child: Text(
                             defs[i].$2.toUpperCase(),
                             textAlign: TextAlign.center,
-                            style: mono(11,
+                            style: mono(kTsMeta,
                                 weight: FontWeight.w700,
                                 letterSpacing: 1.4,
                                 color: defs[i].$1 == active
@@ -915,7 +930,7 @@ class _WideConvertButtonState extends State<_WideConvertButton> {
             children: [
               Text(
                 widget.label.toUpperCase(),
-                style: mono(13,
+                style: mono(kTsBody,
                     weight: FontWeight.w800, letterSpacing: 2.6, color: kWhite),
               ),
               const SizedBox(width: 10),

@@ -54,19 +54,19 @@ class TileToggle extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title.toUpperCase(),
-                      style: mono(13.5,
+                      style: mono(kTsBody,
                           weight: FontWeight.w800, letterSpacing: 2.4),
                     ),
                   ),
                   if (hints != null && hints!.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(right: 10),
-                      child: Text(hints!, style: mono(13, color: kInk600)),
+                      child: Text(hints!, style: mono(kTsBody, color: kInk600)),
                     ),
                   AnimatedRotation(
                     turns: expanded ? 0.5 : 0,
                     duration: const Duration(milliseconds: 150),
-                    child: Text('▾', style: mono(14, weight: FontWeight.w700)),
+                    child: Text('▾', style: mono(kTsBody, weight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -162,7 +162,7 @@ class BrutBottomNav extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: mono(10.5,
+                          style: mono(kTsCaption,
                               weight: FontWeight.w600,
                               color: i == activeIndex ? kWhite : idle),
                         ),
@@ -208,7 +208,7 @@ Future<int?> showMoreSheet(BuildContext context,
                       const SizedBox(width: 16),
                       Text(
                         items[i].label.toUpperCase(),
-                        style: mono(13,
+                        style: mono(kTsBody,
                             weight: FontWeight.w800,
                             letterSpacing: 1.8,
                             color: i == activeIndex ? kWhite : kInk),
@@ -279,7 +279,7 @@ class VariantButton extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 34),
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: active ? kInk : kSurface,
@@ -287,7 +287,7 @@ class VariantButton extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: mono(11,
+          style: mono(kTsMeta,
               weight: FontWeight.w700, color: active ? kWhite : kInk),
         ),
       ),
@@ -335,7 +335,7 @@ class WideHeader extends StatelessWidget {
               ),
               child: Text(
                 items[i].label.toUpperCase(),
-                style: mono(9.5,
+                style: mono(kTsCaption,
                     weight: FontWeight.w700,
                     letterSpacing: 1.8,
                     color: i == activeIndex

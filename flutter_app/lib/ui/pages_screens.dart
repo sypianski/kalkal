@@ -84,7 +84,7 @@ class _MobileContents extends StatefulWidget {
   final Widget child;
   final double titleSize;
   const _MobileContents(
-      {required this.title, required this.child, this.titleSize = 14.4});
+      {required this.title, required this.child, this.titleSize = kTsBody});
 
   @override
   State<_MobileContents> createState() => _MobileContentsState();
@@ -117,7 +117,7 @@ class _MobileContentsState extends State<_MobileContents> {
                         style: mono(widget.titleSize,
                             weight: FontWeight.w900, letterSpacing: 0.86)),
                   ),
-                  Text(_open ? '▴' : '▾', style: mono(14)),
+                  Text(_open ? '▴' : '▾', style: mono(kTsBody)),
                 ],
               ),
             ),
@@ -215,7 +215,7 @@ class _CalendarsScreenState extends State<CalendarsScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3.5),
               color: kInk800,
               child: Text(I18n.calendarGroup(lang, g.id).toUpperCase(),
-                  style: mono(11.5,
+                  style: mono(kTsMeta,
                       weight: FontWeight.w700,
                       color: kWhite,
                       letterSpacing: 0.69,
@@ -229,7 +229,7 @@ class _CalendarsScreenState extends State<CalendarsScreen> {
                   child: Text(
                     (PagesI18n.calT(lang, id, 'name') ?? I18n.calendarName(lang, id))
                         .toUpperCase(),
-                    style: mono(11.5,
+                    style: mono(kTsMeta,
                         weight: FontWeight.w700,
                         color: id == _active ? kSignal : kInk700,
                         letterSpacing: 0.69,
@@ -259,7 +259,7 @@ class _CalendarsScreenState extends State<CalendarsScreen> {
             ),
             const SizedBox(width: 12),
             Text('${g.calendarIds.length}',
-                style: mono(12.5, weight: FontWeight.w700, color: kInk600)),
+                style: mono(kTsMeta, weight: FontWeight.w700, color: kInk600)),
           ],
         ),
       );
@@ -347,15 +347,15 @@ class _CalCardState extends State<_CalCard> {
 
     Widget para(String? text,
             {Color color = kInk700,
-            double size = 13.12,
+            double size = kTsBody,
             FontWeight weight = FontWeight.w400,
-            double height = 1.8}) =>
+            double height = 1.6}) =>
         text == null || text.isEmpty
             ? const SizedBox.shrink()
             : Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: Text(text,
-                    style: mono(size, color: color, weight: weight, height: height)),
+                    style: sans(size, color: color, weight: weight, height: height)),
               );
 
     return Container(
@@ -381,19 +381,19 @@ class _CalCardState extends State<_CalCard> {
                   color: kInk,
                   padding: const EdgeInsets.symmetric(horizontal: 6.2, vertical: 2.6),
                   child: Text(d['type']!.toUpperCase(),
-                      style: mono(10.4,
+                      style: mono(kTsCaption,
                           weight: FontWeight.w900,
                           color: kWhite,
                           letterSpacing: 0.62,
                           height: 1.6)),
                 ),
               if (d['epoch'] != null)
-                Text(d['epoch']!, style: mono(11.5, color: kInk600)),
+                Text(d['epoch']!, style: mono(kTsMeta, color: kInk600)),
             ],
           ),
           const SizedBox(height: 16),
           para(d['intro'],
-              color: kInk600, size: 15.2, weight: FontWeight.w900, height: 1.8),
+              color: kInk700, size: 17, weight: FontWeight.w700, height: 1.5),
           para(d['body']),
           para(d['adoption']),
           para(d['usage']),
@@ -408,12 +408,12 @@ class _CalCardState extends State<_CalCard> {
                   children: [
                     if (i < variantLabels.length)
                       Text(variantLabels[i].label,
-                          style: mono(13.12, weight: FontWeight.w700, height: 1.6)),
+                          style: sans(kTsBody, weight: FontWeight.w700, height: 1.5)),
                     if (i < variantLabels.length && variantLabels[i].note.isNotEmpty)
                       Text(variantLabels[i].note,
-                          style: mono(11.5, color: kInk500, height: 1.6)),
+                          style: sans(kTsMeta, color: kInk600, height: 1.5)),
                     Text(variants[i],
-                        style: mono(13.12, color: kInk700, height: 1.7)),
+                        style: sans(kTsBody, color: kInk700, height: 1.6)),
                   ],
                 ),
               ),
@@ -444,10 +444,10 @@ class _CalCardState extends State<_CalCard> {
               children: [
                 Expanded(
                   child: Text(PagesI18n.t(lang, 'formulaLabel').toUpperCase(),
-                      style: mono(12.5,
+                      style: mono(kTsMeta,
                           weight: FontWeight.w700, letterSpacing: 1.5, height: 1.6)),
                 ),
-                Text(_formulaOpen ? '▴' : '▾', style: mono(12.5)),
+                Text(_formulaOpen ? '▴' : '▾', style: mono(kTsMeta)),
               ],
             ),
           ),
@@ -466,7 +466,7 @@ class _CalCardState extends State<_CalCard> {
                       border: Border(left: BorderSide(color: _kRuleGrey, width: 3)),
                     ),
                     child: Text(d['formula']!,
-                        style: mono(12.5, color: kInk, height: 1.8)),
+                        style: mono(kTsMeta, color: kInk, height: 1.8)),
                   ),
                 if (d['source'] != null)
                   Container(
@@ -475,7 +475,7 @@ class _CalCardState extends State<_CalCard> {
                     decoration: const BoxDecoration(
                         border: Border(top: BorderSide(color: _kRuleGrey))),
                     child: Text('${PagesI18n.t(lang, 'sourceLabel')}: ${d['source']}',
-                        style: mono(12.5, color: kInk400, height: 1.8)),
+                        style: mono(kTsMeta, color: kInk600, height: 1.7)),
                   ),
               ],
             ),
@@ -494,11 +494,11 @@ class _CalCardState extends State<_CalCard> {
             SizedBox(
                 width: 20,
                 child: Text('${i + 1}',
-                    style: mono(10.4, weight: FontWeight.w900))),
+                    style: mono(kTsCaption, weight: FontWeight.w900))),
             Expanded(
                 child: Text(name,
-                    style: mono(12.5, weight: FontWeight.w700, color: kInk700))),
-            Text(days, style: mono(10.4, color: kInk600)),
+                    style: mono(kTsMeta, weight: FontWeight.w700, color: kInk700))),
+            Text(days, style: mono(kTsCaption, color: kInk600)),
           ],
         ),
       );
@@ -543,7 +543,7 @@ class _CalCardState extends State<_CalCard> {
             Padding(
               padding: const EdgeInsets.only(bottom: 3),
               child: Text(labels[s].toUpperCase(),
-                  style: mono(9.3,
+                  style: mono(kTsCaption,
                       weight: FontWeight.w900,
                       color: _seasonBand[s].label,
                       letterSpacing: 0.93)),
@@ -640,10 +640,10 @@ class _MethodologyScreenState extends State<MethodologyScreen> {
               child: Text.rich(TextSpan(children: [
                 TextSpan(
                     text: '${(i + 1).toString().padLeft(2, '0')}  ',
-                    style: mono(12, weight: FontWeight.w700, color: kSignal)),
+                    style: mono(kTsMeta, weight: FontWeight.w700, color: kSignal)),
                 TextSpan(
                     text: PagesI18n.methT(lang, secs[i], 'title')!,
-                    style: mono(14.08,
+                    style: mono(kTsBody,
                         weight: FontWeight.w600,
                         color: secs[i] == _active ? kSignal : kInk700,
                         height: 1.4)),
@@ -750,7 +750,7 @@ class _MethSection extends StatelessWidget {
 
   Widget _para(String text) => Padding(
         padding: const EdgeInsets.only(bottom: 16),
-        child: Text(text, style: mono(13.12, color: kInk700, height: 1.9)),
+        child: Text(text, style: sans(kTsBody, color: kInk700, height: 1.6)),
       );
 
   // `.meth-aside`: grey block with a left rule; the warning variant is black-ruled.
@@ -762,7 +762,7 @@ class _MethSection extends StatelessWidget {
           border: Border(
               left: BorderSide(color: warning ? kInk : _kRuleGrey, width: 4)),
         ),
-        child: Text(text, style: mono(13.12, color: kInk700, height: 1.6)),
+        child: Text(text, style: sans(kTsBody, color: kInk700, height: 1.55)),
       );
 
   @override
@@ -804,7 +804,7 @@ class _MethSection extends StatelessWidget {
                   SizedBox(
                       width: 26,
                       child: Text('${i + 1}.',
-                          style: mono(13.6, color: kInk600, height: 1.8))),
+                          style: sans(kTsBody, color: kInk700, height: 1.6))),
                   Expanded(
                     child: Text.rich(TextSpan(children: [
                       TextSpan(text: sources[i][0]),
@@ -812,7 +812,7 @@ class _MethSection extends StatelessWidget {
                           text: sources[i].length > 1 ? sources[i][1] : '',
                           style: const TextStyle(fontStyle: FontStyle.italic)),
                       TextSpan(text: sources[i].length > 2 ? sources[i][2] : ''),
-                    ], style: mono(13.6, color: kInk600, height: 1.8))),
+                    ], style: sans(kTsBody, color: kInk700, height: 1.6))),
                   ),
                 ],
               ),
@@ -863,10 +863,10 @@ class AboutScreen extends StatelessWidget {
                   Text('${a('namePrefix')}\nJakub\nSypiański',
                       style: mono(19, weight: FontWeight.w700, height: 1.1)),
                   const SizedBox(height: 14),
-                  Text(a('bio'), style: mono(11.5, height: 1.55)),
+                  Text(a('bio'), style: sans(kTsBody, height: 1.5)),
                   const SizedBox(height: 18),
                   Text(a('note'),
-                      style: mono(11, color: kInk700, height: 1.55)),
+                      style: sans(kTsBody, color: kInk700, height: 1.5)),
                   const SizedBox(height: 14),
                   _button('→  sypian.ski', filled: true,
                       onTap: () => _open('https://sypian.ski')),
@@ -895,7 +895,7 @@ class AboutScreen extends StatelessWidget {
                   Center(
                     child: _textLink(a('privacy'),
                         () => _open('https://kalkal.online/privacy.html'),
-                        size: 10),
+                        size: kTsMeta),
                   ),
                 ],
               ),
@@ -918,7 +918,7 @@ class AboutScreen extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 48),
           alignment: Alignment.center,
           child: Text(label,
-              style: mono(12,
+              style: mono(kTsMeta,
                   weight: FontWeight.w700,
                   color: filled ? kWhite : kInk)),
         ),
@@ -926,14 +926,19 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
-  Widget _textLink(String label, VoidCallback onTap, {double size = 11.5}) {
+  Widget _textLink(String label, VoidCallback onTap, {double size = kTsMeta}) {
+    // ≥ 44 px high without stretching sideways (these sit in a Wrap).
     return InkWell(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text(label,
-            style: mono(size, weight: FontWeight.w600).copyWith(
-                decoration: TextDecoration.underline)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          widthFactor: 1,
+          child: Text(label,
+              style: mono(size, weight: FontWeight.w600).copyWith(
+                  decoration: TextDecoration.underline)),
+        ),
       ),
     );
   }
@@ -949,10 +954,10 @@ class AboutScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title.toUpperCase(),
-              style: mono(9.5, weight: FontWeight.w700, color: kInk500,
+              style: mono(kTsCaption, weight: FontWeight.w700, color: kInk600,
                   letterSpacing: 1.3)),
           const SizedBox(height: 4),
-          Text(text, style: mono(10.5, height: 1.5)),
+          Text(text, style: sans(kTsMeta, height: 1.45)),
           const SizedBox(height: 2),
           InkWell(
             onTap: () async {
@@ -961,14 +966,14 @@ class AboutScreen extends StatelessWidget {
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
                   ..showSnackBar(SnackBar(
-                      content: Text(copied, style: mono(11, color: kWhite)),
+                      content: Text(copied, style: mono(kTsMeta, color: kWhite)),
                       duration: const Duration(seconds: 1)));
               }
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Text(copy,
-                  style: mono(10.5, weight: FontWeight.w600).copyWith(
+                  style: mono(kTsCaption, weight: FontWeight.w600).copyWith(
                       decoration: TextDecoration.underline)),
             ),
           ),

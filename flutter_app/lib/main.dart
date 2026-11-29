@@ -51,11 +51,21 @@ class _KalkalAppState extends State<KalkalApp> {
     return MaterialApp(
       title: 'kalkal — ${I18n.t(_lang, 'appTitle')}',
       debugShowCheckedModeBanner: false,
-      builder: (context, child) => ValueListenableBuilder<bool>(
-        valueListenable: DisplayMode.eink,
-        builder: (context, eink, _) =>
-            eink ? EinkFrame(child: child!) : child!,
-      ),
+      // System font scale is honoured but capped, so the fixed-geometry
+      // brutalist cards do not break at the largest accessibility sizes.
+      // The e-ink frame multiplies on top of this.
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(
+              textScaler: mq.textScaler.clamp(maxScaleFactor: kMaxTextScale)),
+          child: ValueListenableBuilder<bool>(
+            valueListenable: DisplayMode.eink,
+            builder: (context, eink, _) =>
+                eink ? EinkFrame(child: child!) : child!,
+          ),
+        );
+      },
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: kBg,

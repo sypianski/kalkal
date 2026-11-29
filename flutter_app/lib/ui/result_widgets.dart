@@ -76,7 +76,7 @@ class ResultPanel extends StatelessWidget {
                           '${I18n.calendarName(lang, secondary.id)} · '
                                   '${kVariantLabels[secondary.variant] ?? secondary.variant}'
                               .toUpperCase(),
-                          style: sans(10,
+                          style: sans(kTsCaption,
                               weight: FontWeight.w700,
                               color: kInk600,
                               letterSpacing: 1.2),
@@ -117,24 +117,24 @@ class ResultPanel extends StatelessWidget {
         for (final line in out.altLines)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(line, style: face(useSans, 11.5, color: kInk600)),
+            child: Text(line, style: face(useSans, kTsMeta, color: kInk600)),
           ),
         if (out.indictionLine != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child:
-                Text(out.indictionLine!, style: face(useSans, 12, color: kInk700)),
+                Text(out.indictionLine!, style: face(useSans, kTsMeta, color: kInk700)),
           ),
         if (out.animalLine != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(out.animalLine!, style: face(useSans, 12, color: kInk700)),
+            child: Text(out.animalLine!, style: face(useSans, kTsMeta, color: kInk700)),
           ),
         if (out.babylonianNote != null)
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Text(out.babylonianNote!,
-                style: face(useSans, 10.5, color: kInk600, height: 1.4)),
+                style: face(useSans, kTsCaption, color: kInk600, height: 1.4)),
           ),
       ];
 
@@ -148,7 +148,7 @@ class ResultPanel extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(
             '${I18n.t(lang, 'toLabel')} · $tgtLabel'.toUpperCase(),
-            style: sans(10,
+            style: sans(kTsCaption,
                 weight: FontWeight.w700, color: kInk600, letterSpacing: 1.4),
           ),
         ),
@@ -177,7 +177,7 @@ class ResultPanel extends StatelessWidget {
                 Text(
                   '${I18n.t(lang, 'labelFrom')}${srcLabel == null ? '' : ' · $srcLabel'}'
                       .toUpperCase(),
-                  style: sans(10,
+                  style: sans(kTsCaption,
                       weight: FontWeight.w700,
                       color: kInk600,
                       letterSpacing: 1.4),
@@ -198,7 +198,7 @@ class ResultPanel extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 '${MobileI18n.t(lang, 'change').toUpperCase()} ▾',
-                style: sans(11,
+                style: sans(kTsMeta,
                     weight: FontWeight.w700, color: kWhite, letterSpacing: 1.2),
               ),
             ),
@@ -242,7 +242,7 @@ class ResultPanel extends StatelessWidget {
                 color: kWhite,
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 child: Text(out.tgtTag,
-                    style: sans(11,
+                    style: sans(kTsMeta,
                         weight: FontWeight.w700, color: kInk, letterSpacing: 0.6)),
               ),
             ],
@@ -266,7 +266,7 @@ class ResultPanel extends StatelessWidget {
                 child: Text(year,
                     style: mono(38, weight: FontWeight.w900, color: kWhite, height: 1.05)),
               ),
-              Text(detail, style: sans(12, color: kSurface2)),
+              Text(detail, style: sans(kTsMeta, color: kSurface2)),
             ],
           ),
         );
@@ -296,7 +296,7 @@ class ResultPanel extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 4),
         child: Text.rich(
           TextSpan(
-            style: mono(26, weight: FontWeight.w900, height: 1.15),
+            style: mono(kTsResult, weight: FontWeight.w900, height: 1.15),
             children: [
               TextSpan(text: out.tgtFullText!),
               if (out.tgtTag.isNotEmpty)
@@ -305,7 +305,7 @@ class ResultPanel extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 6, top: 2),
                     child: Text(out.tgtTag,
-                        style: mono(11,
+                        style: mono(kTsMeta,
                             weight: FontWeight.w700,
                             color: kSignal,
                             letterSpacing: 0.4)),
@@ -320,7 +320,7 @@ class ResultPanel extends StatelessWidget {
         out.srcTag.isEmpty
             ? out.srcFullText!
             : '${out.srcFullText!} ${out.srcTag}',
-        style: mono(11, color: kInk400),
+        style: mono(kTsMeta, color: kInk600),
       ),
       ..._extras(),
     ];
@@ -351,7 +351,7 @@ class ResultPanel extends StatelessWidget {
                         style: mono(38, weight: FontWeight.w900, height: 1.05)),
                   ),
                 ),
-                Text(out.startDetail!, style: mono(11, color: kInk600)),
+                Text(out.startDetail!, style: mono(kTsMeta, color: kInk600)),
               ],
             ),
           ),
@@ -371,7 +371,7 @@ class ResultPanel extends StatelessWidget {
                         style: mono(38, weight: FontWeight.w900, height: 1.05)),
                   ),
                 ),
-                Text(out.endDetail!, style: mono(11, color: kInk600)),
+                Text(out.endDetail!, style: mono(kTsMeta, color: kInk600)),
               ],
             ),
           ),
@@ -380,11 +380,11 @@ class ResultPanel extends StatelessWidget {
       if (out.bridgeEq != null)
         Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text(out.bridgeEq!, style: mono(12.5, color: kInk500)),
+          child: Text(out.bridgeEq!, style: mono(kTsMeta, color: kInk600)),
         ),
       const SizedBox(height: 12),
       Text('${out.spanStartStr} – ${out.spanEndStr}',
-          style: mono(12.5, color: kInk700)),
+          style: mono(kTsMeta, color: kInk700)),
     ];
   }
 }
@@ -480,7 +480,7 @@ class _CopyTrioButtonState extends State<_CopyTrioButton> {
             const SizedBox(width: 7),
             Flexible(
               child: Text(widget.label,
-                  style: mono(12.5, weight: FontWeight.w700, color: fg)),
+                  style: mono(kTsMeta, weight: FontWeight.w700, color: fg)),
             ),
           ],
         ),
@@ -543,11 +543,11 @@ class _AstroCardState extends State<AstroCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('${I18n.t(widget.lang, 'jdn').toUpperCase()}  ',
-                        style: face(widget.phone, 9,
-                            color: kInk500,
+                        style: face(widget.phone, kTsCaption,
+                            color: kInk600,
                             weight: FontWeight.w700,
                             letterSpacing: 1)),
-                    Expanded(child: Text(it.text, style: mono(11.5))),
+                    Expanded(child: Text(it.text, style: mono(kTsMeta))),
                   ],
                 ),
               )
@@ -563,24 +563,24 @@ class _AstroCardState extends State<AstroCard> {
                         if (it.icon != null)
                           Padding(
                             padding: const EdgeInsets.only(right: 8),
-                            child: Text(it.icon!, style: face(widget.phone, 14)),
+                            child: Text(it.icon!, style: face(widget.phone, kTsBody)),
                           ),
                         Expanded(
                             child:
-                                Text(it.text, style: face(widget.phone, 12.5, height: 1.4))),
+                                Text(it.text, style: face(widget.phone, kTsMeta, height: 1.4))),
                       ],
                     ),
                     if (it.detail != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 2, left: 22),
                         child: Text(it.detail!,
-                            style: face(widget.phone, 10.5, color: kInk500)),
+                            style: face(widget.phone, kTsCaption, color: kInk600)),
                       ),
                     if (it.note != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 4, left: 22),
                         child: Text(it.note!,
-                            style: face(widget.phone, 10.5, color: kInk600, height: 1.4)),
+                            style: face(widget.phone, kTsCaption, color: kInk600, height: 1.4)),
                       ),
                     if (it.linkHref != null)
                       Padding(
@@ -590,7 +590,7 @@ class _AstroCardState extends State<AstroCard> {
                               mode: LaunchMode.externalApplication),
                           child: Text(
                             it.linkLabel ?? it.linkHref!,
-                            style: face(widget.phone, 11,
+                            style: face(widget.phone, kTsMeta,
                                     weight: FontWeight.w700, color: kInk)
                                 .copyWith(
                                     decoration: TextDecoration.underline),
@@ -654,11 +654,11 @@ class HistoryPanel extends StatelessWidget {
                       SizedBox(
                         width: 126,
                         child: Text(s.src,
-                            style: face(phone, 10.5, weight: FontWeight.w700)),
+                            style: face(phone, kTsCaption, weight: FontWeight.w700)),
                       ),
                       Expanded(
                         child:
-                            Text(s.res, style: face(phone, 10.5, color: kInk600)),
+                            Text(s.res, style: face(phone, kTsCaption, color: kInk600)),
                       ),
                     ],
                   ),
@@ -676,16 +676,16 @@ class HistoryPanel extends StatelessWidget {
                     shape: const RoundedRectangleBorder(
                         side: BorderSide(color: kInk, width: 2.5)),
                     content: Text(I18n.t(lang, 'clearHistoryConfirm'),
-                        style: face(phone, 13)),
+                        style: face(phone, kTsBody)),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        child: Text('✕', style: face(phone, 14, color: kInk600)),
+                        child: Text('✕', style: face(phone, kTsBody, color: kInk600)),
                       ),
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, true),
                         child: Text('OK',
-                            style: face(phone, 14, weight: FontWeight.w800)),
+                            style: face(phone, kTsBody, weight: FontWeight.w800)),
                       ),
                     ],
                   ),
@@ -694,7 +694,7 @@ class HistoryPanel extends StatelessWidget {
               },
               child: Text(
                 I18n.t(lang, 'clearHistory').toUpperCase(),
-                style: face(phone, 10.5,
+                style: face(phone, kTsCaption,
                     weight: FontWeight.w700,
                     color: kInk600,
                     letterSpacing: 1.2),
@@ -733,7 +733,7 @@ class ContextualList extends StatelessWidget {
                     onTap: () => onOpenCalendarPage?.call(r.calId),
                     child: Text(
                       r.label.toUpperCase(),
-                      style: mono(10.5,
+                      style: mono(kTsCaption,
                               color: kInk600,
                               weight: FontWeight.w700,
                               letterSpacing: 0.6)
@@ -744,10 +744,10 @@ class ContextualList extends StatelessWidget {
                 SizedBox(
                   width: 120,
                   child: Text(r.yearStr,
-                      style: mono(12.5, weight: FontWeight.w800)),
+                      style: mono(kTsMeta, weight: FontWeight.w800)),
                 ),
                 Expanded(
-                  child: Text(r.datesStr, style: mono(12, color: kInk600)),
+                  child: Text(r.datesStr, style: mono(kTsMeta, color: kInk600)),
                 ),
               ],
             ),
@@ -773,7 +773,7 @@ class BreakdownTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final head = mono(10.5,
+    final head = mono(kTsCaption,
         weight: FontWeight.w800, color: kInk600, letterSpacing: 0.6);
     final tgt = shortCalName(tgtId);
     Widget cell(String text, TextStyle st, {int flex = 1, TextAlign? align}) =>
@@ -801,10 +801,10 @@ class BreakdownTable extends StatelessWidget {
             decoration: const BoxDecoration(
                 border: Border(bottom: BorderSide(color: kSurface2, width: 1.5))),
             child: Row(children: [
-              cell(r.srcName, mono(12, weight: FontWeight.w700), flex: 3),
-              cell(r.startStr, mono(12), flex: 3),
-              cell(r.endStr, mono(12), flex: 3),
-              cell('${r.days}', mono(12), flex: 1, align: TextAlign.end),
+              cell(r.srcName, mono(kTsMeta, weight: FontWeight.w700), flex: 3),
+              cell(r.startStr, mono(kTsMeta), flex: 3),
+              cell(r.endStr, mono(kTsMeta), flex: 3),
+              cell('${r.days}', mono(kTsMeta), flex: 1, align: TextAlign.end),
             ]),
           ),
       ],
@@ -870,7 +870,7 @@ class _CopyMenuState extends State<CopyMenu> {
                 padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
                 child: Text(
                   MobileI18n.t(widget.lang, 'copyAs').toUpperCase(),
-                  style: sans(11,
+                  style: sans(kTsMeta,
                       weight: FontWeight.w800,
                       color: kInk600,
                       letterSpacing: 1.4),
@@ -890,12 +890,12 @@ class _CopyMenuState extends State<CopyMenu> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(label.toUpperCase(),
-                                  style: sans(10,
-                                      color: kInk500,
+                                  style: sans(kTsCaption,
+                                      color: kInk600,
                                       weight: FontWeight.w700,
                                       letterSpacing: 1)),
                               const SizedBox(height: 2),
-                              Text(text, style: sans(14, weight: FontWeight.w700)),
+                              Text(text, style: sans(kTsBody, weight: FontWeight.w700)),
                             ],
                           ),
                         ),
@@ -938,7 +938,7 @@ class _CopyMenuState extends State<CopyMenu> {
                                 ? I18n.t(widget.lang, 'copied')
                                 : MobileI18n.t(widget.lang, 'copy'))
                             .toUpperCase(),
-                        style: sans(13,
+                        style: sans(kTsBody,
                             weight: FontWeight.w800,
                             color: kWhite,
                             letterSpacing: 1.6),
@@ -989,7 +989,7 @@ class ContextualPlain extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(r.label.toUpperCase(),
-                style: sans(9.5,
+                style: sans(kTsCaption,
                     color: kInk600, weight: FontWeight.w700, letterSpacing: 0.5)),
             const SizedBox(height: 2),
             FittedBox(
@@ -998,7 +998,7 @@ class ContextualPlain extends StatelessWidget {
               child: Text(r.yearStr,
                   style: sans(18, weight: FontWeight.w700, height: 1.15)),
             ),
-            Text(r.datesStr, style: sans(12, color: kInk600)),
+            Text(r.datesStr, style: sans(kTsMeta, color: kInk600)),
           ],
         ),
       ),
@@ -1046,11 +1046,11 @@ class PhoneSectionHeading extends StatelessWidget {
           children: [
             Expanded(
               child: Text(title.toUpperCase(),
-                  style: sans(11,
+                  style: sans(kTsMeta,
                       weight: FontWeight.w700, color: kInk700, letterSpacing: 1.3)),
             ),
             if (hint != null && hint!.isNotEmpty)
-              Text(hint!, style: sans(11, color: kInk500)),
+              Text(hint!, style: sans(kTsMeta, color: kInk600)),
           ],
         ),
       );
@@ -1089,15 +1089,15 @@ class PhoneFoldRow extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(title.toUpperCase(),
-                      style: sans(12,
+                      style: sans(kTsMeta,
                           weight: FontWeight.w700, letterSpacing: 1.4)),
                 ),
                 if (hint != null && hint!.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(right: 10),
-                    child: Text(hint!, style: sans(12, color: kInk500)),
+                    child: Text(hint!, style: sans(kTsMeta, color: kInk600)),
                   ),
-                Text(open ? '▴' : '▸', style: sans(13, weight: FontWeight.w700)),
+                Text(open ? '▴' : '▸', style: sans(kTsBody, weight: FontWeight.w700)),
               ],
             ),
           ),
@@ -1145,11 +1145,11 @@ class BreakdownGroups extends StatelessWidget {
           children: [
             SizedBox(
               width: 118,
-              child: Text(r.srcName, style: sans(12.5, weight: FontWeight.w700)),
+              child: Text(r.srcName, style: sans(kTsMeta, weight: FontWeight.w700)),
             ),
-            Expanded(child: Text('${r.startDM} – $end', style: sans(12.5))),
+            Expanded(child: Text('${r.startDM} – $end', style: sans(kTsMeta))),
             const SizedBox(width: 8),
-            Text('${r.days}', style: mono(11, color: kInk500)),
+            Text('${r.days}', style: mono(kTsMeta, color: kInk600)),
           ],
         ),
       ));

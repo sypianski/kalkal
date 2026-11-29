@@ -32,6 +32,16 @@ const kSans = 'NotoSans';
 const kCharis = 'CharisSIL';
 const kAmiri = 'Amiri';
 
+// Phone type scale (logical px, step ≈ 1.15–1.25). The old scale ran 9–12.5 px
+// for half of all text; on a 6" screen that is caption size even for content.
+// Use these instead of literals; sizes ≥ 15 (fields, headings, result) are
+// still set where they are used.
+const kTsCaption = 12.0; // uppercase labels, nav, tabs, tags
+const kTsMeta = 14.0; // secondary lines, hints, links, source line
+const kTsBody = 16.0; // running text, descriptions, formulas
+const kTsResult = 28.0; // converted date on the result card
+const kMaxTextScale = 1.3; // cap for the system font scale (main.dart)
+
 // Borders (logical px)
 const kBorderSlab = 2.5;
 const kBorderResult = 3.0;

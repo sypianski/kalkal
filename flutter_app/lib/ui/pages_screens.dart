@@ -825,16 +825,44 @@ class _MethSection extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-// About page — quiet author card (TASK-9, mirrors about.html).
+// About page — author card (TASK-9, mirrors about.html; layout chosen in the
+// /ux series "ekran Autor", 2026-11-29: slab card, Archivo name, two buttons
+// side by side, link rows, one-tap citation, footer with version + licences).
 // The GitHub button has no star count here: the app works offline and the
 // privacy policy promises no network requests of its own.
 // ---------------------------------------------------------------------------
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   final String lang;
   const AboutScreen({super.key, required this.lang});
 
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
   static const _kodeUrl = 'https://github.com/sypianski/kalkal';
+  static bool _fontLicenceAdded = false;
+
+  String _version = ''; // "1.0.10 (18)"; empty until read (or when unavailable)
+
+  String get lang => widget.lang;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVersion();
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (!mounted || info.version.isEmpty) return;
+      setState(() => _version = info.buildNumber.isEmpty
+          ? info.version
+          : '${info.version} (${info.buildNumber})');
+    } catch (_) {}
+  }
 
   void _open(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -861,6 +889,26 @@ class AboutScreen extends StatelessWidget {
     }).toString());
   }
 
+  // Flutter lists package licences by itself; the bundled fonts are not
+  // packages, so they are registered once (all under the SIL OFL 1.1).
+  void _openLicenses(BuildContext context) {
+    if (!_fontLicenceAdded) {
+      _fontLicenceAdded = true;
+      LicenseRegistry.addLicense(() async* {
+        yield const LicenseEntryWithLineBreaks(
+          ['Archivo', 'Noto Sans', 'Noto Sans Mono', 'Charis SIL', 'Amiri'],
+          'These fonts are bundled with kalkal and licensed under the SIL Open '
+          'Font License, Version 1.1.\nhttps://openfontlicense.org',
+        );
+      });
+    }
+    showLicensePage(
+      context: context,
+      applicationName: 'kalkal',
+      applicationVersion: _version,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     String a(String k) => PagesI18n.aboutT(lang, k);
@@ -874,54 +922,75 @@ class AboutScreen extends StatelessWidget {
         Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 460),
-            child: Container(
-              decoration: BoxDecoration(
-                color: kSurface,
-                border: Border.all(color: kInk300, width: 1),
-              ),
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text('${a('namePrefix')}\nJakub\nSypiański',
-                      style: mono(19, weight: FontWeight.w700, height: 1.1)),
-                  const SizedBox(height: 14),
-                  Text(a('bio'), style: sans(kTsBody, height: 1.5)),
-                  const SizedBox(height: 18),
-                  Text(a('note'),
-                      style: sans(kTsBody, color: kInk700, height: 1.5)),
-                  const SizedBox(height: 14),
-                  _button('→  sypian.ski', filled: true,
-                      onTap: () => _open('https://sypian.ski')),
-                  const SizedBox(height: 8),
-                  _button('★  ${a('github')}',
-                      onTap: () => _open(_kodeUrl)),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 18,
-                    runSpacing: 8,
-                    children: [
-                      _textLink('✉ ${a('email')}',
+            // right/bottom 5 px: room for the slab's hard shadow.
+            child: Padding(
+              padding: const EdgeInsets.only(right: 5, bottom: 5),
+              child: Container(
+                decoration: slabDecoration(),
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('${a('namePrefix')} Jakub Sypiański',
+                        style: sans(30,
+                            weight: FontWeight.w700,
+                            height: 1.1,
+                            letterSpacing: -0.2)),
+                    const SizedBox(height: 14),
+                    Text(a('bio'), style: sans(kTsBody, height: 1.5)),
+                    const SizedBox(height: 18),
+                    Text(a('note'),
+                        style: sans(kTsBody, color: kInk700, height: 1.5)),
+                    const SizedBox(height: 14),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _button('→  sypian.ski',
+                              filled: true,
+                              onTap: () => _open('https://sypian.ski')),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _button('★  ${a('github')}',
+                              onTap: () => _open(_kodeUrl)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    _linkRows([
+                      ('✉', a('email'),
                           () => _open('mailto:sypianski@outlook.com')),
-                      _textLink('✎ ${a('feedback')}', _openFeedback),
+                      ('✎', a('feedback'), _openFeedback),
                       if (showKofi)
-                        _textLink(
-                            a('kofi'), () => _open('https://ko-fi.com/sypianski')),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  _cite(context, a('citeTitle'), a('citeText'),
-                      a('citeCopy'), a('citeCopied')),
-                  const SizedBox(height: 14),
-                  const Divider(height: 1, color: kInk300),
-                  const SizedBox(height: 10),
-                  Center(
-                    child: _textLink(a('privacy'),
-                        () => _open('https://kalkal.online/privacy.html'),
-                        size: kTsMeta),
-                  ),
-                ],
+                        ('', a('kofi'), () => _open('https://ko-fi.com/sypianski')),
+                    ]),
+                    const SizedBox(height: 16),
+                    _cite(context, a('citeTitle'), a('citeText'),
+                        a('citeCopy'), a('citeCopied')),
+                    const SizedBox(height: 14),
+                    const Divider(height: 1, color: kInk300),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 18,
+                      children: [
+                        _textLink(a('privacy'),
+                            () => _open('https://kalkal.online/privacy.html'),
+                            size: kTsMeta),
+                        _textLink(a('licenses'), () => _openLicenses(context),
+                            size: kTsMeta),
+                      ],
+                    ),
+                    if (_version.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text('kalkal $_version',
+                            textAlign: TextAlign.center,
+                            style: mono(kTsCaption, color: kInk600)),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -940,12 +1009,48 @@ class AboutScreen extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           alignment: Alignment.center,
           child: Text(label,
+              textAlign: TextAlign.center,
               style: mono(kTsMeta,
                   weight: FontWeight.w700,
                   color: filled ? kWhite : kInk)),
         ),
+      ),
+    );
+  }
+
+  /// Full-width 48 px rows with a hairline between them and an arrow on the
+  /// right; [rows] are (glyph, label, onTap).
+  Widget _linkRows(List<(String, String, VoidCallback)> rows) {
+    final line = const BorderSide(color: kInk300, width: 1);
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border(bottom: line)),
+      child: Column(
+        children: [
+          for (final (glyph, label, onTap) in rows)
+            InkWell(
+              onTap: onTap,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                decoration: BoxDecoration(border: Border(top: line)),
+                child: Row(
+                  children: [
+                    if (glyph.isNotEmpty) ...[
+                      Text(glyph, style: mono(kTsMeta, weight: FontWeight.w600)),
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(
+                      child: Text(label,
+                          style: mono(kTsMeta, weight: FontWeight.w600)),
+                    ),
+                    Text('→', style: mono(kTsMeta, weight: FontWeight.w700)),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -967,41 +1072,41 @@ class AboutScreen extends StatelessWidget {
     );
   }
 
+  /// Citation row: title on the left, "Copy" on the right; one tap copies the
+  /// sentence (it is not shown on screen).
   Widget _cite(BuildContext context, String title, String text, String copy,
       String copied) {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        border: Border.all(color: kInk500, width: 1),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title.toUpperCase(),
-              style: mono(kTsCaption, weight: FontWeight.w700, color: kInk600,
-                  letterSpacing: 1.3)),
-          const SizedBox(height: 4),
-          Text(text, style: sans(kTsMeta, height: 1.45)),
-          const SizedBox(height: 2),
-          InkWell(
-            onTap: () async {
-              await Clipboard.setData(ClipboardData(text: text));
-              if (context.mounted) {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(SnackBar(
-                      content: Text(copied, style: mono(kTsMeta, color: kWhite)),
-                      duration: const Duration(seconds: 1)));
-              }
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Text(copy,
-                  style: mono(kTsCaption, weight: FontWeight.w600).copyWith(
-                      decoration: TextDecoration.underline)),
+    return InkWell(
+      onTap: () async {
+        await Clipboard.setData(ClipboardData(text: text));
+        if (context.mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(
+                content: Text(copied, style: mono(kTsMeta, color: kWhite)),
+                duration: const Duration(seconds: 1)));
+        }
+      },
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          border: Border.all(color: kInk500, width: 1),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(title.toUpperCase(),
+                  style: mono(kTsCaption,
+                      weight: FontWeight.w700,
+                      color: kInk600,
+                      letterSpacing: 1.3)),
             ),
-          ),
-        ],
+            Text(copy,
+                style: mono(kTsMeta, weight: FontWeight.w600).copyWith(
+                    decoration: TextDecoration.underline)),
+          ],
+        ),
       ),
     );
   }

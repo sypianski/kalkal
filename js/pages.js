@@ -195,7 +195,8 @@ const PageI18N = {
       citeText: 'Sypiański, J. kalkal: multi-calendar date converter. kalkal.online, 2026.',
       citeCopy: 'Copy',
       citeCopied: 'Copied',
-      privacy: 'Privacy policy'
+      privacy: 'Privacy policy',
+      licenses: 'Open-source licences'
     }
   },
 
@@ -374,7 +375,8 @@ const PageI18N = {
       citeText: 'Sypiański, J. kalkal: konwerter dat między kalendarzami. kalkal.online, 2026.',
       citeCopy: 'Kopiuj',
       citeCopied: 'Skopiowano',
-      privacy: 'Polityka prywatności'
+      privacy: 'Polityka prywatności',
+      licenses: 'Licencje open source'
     }
   },
 
@@ -468,7 +470,8 @@ const PageI18N = {
       citeText: 'Sypiański, J. kalkal: datokonvertilo inter kalendaroj. kalkal.online, 2026.',
       citeCopy: 'Kopii',
       citeCopied: 'Kopiite',
-      privacy: 'Privateca politiko'
+      privacy: 'Privateca politiko',
+      licenses: 'Malfermitkodaj licencoj'
     }
   }
 };

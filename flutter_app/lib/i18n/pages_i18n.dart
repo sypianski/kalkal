@@ -144,6 +144,7 @@ class PagesI18n {
       'citeCopy': 'Copy',
       'citeCopied': 'Copied',
       'privacy': 'Privacy policy',
+      'licenses': 'Open-source licences',
     },
     'pl': {
       'title': 'kalkal — Autor',
@@ -159,6 +160,7 @@ class PagesI18n {
       'citeCopy': 'Kopiuj',
       'citeCopied': 'Skopiowano',
       'privacy': 'Polityka prywatności',
+      'licenses': 'Licencje open source',
     },
     'eo': {
       'title': 'kalkal — Aŭtoro',
@@ -174,6 +176,7 @@ class PagesI18n {
       'citeCopy': 'Kopii',
       'citeCopied': 'Kopiite',
       'privacy': 'Privateca politiko',
+      'licenses': 'Malfermitkodaj licencoj',
     },
   };
 

@@ -186,23 +186,46 @@ void main() {
     DisplayMode.apply(false);
   });
 
-  testWidgets('e-ink: an old manual pick is dropped, detection decides',
-      (t) async {
+  testWidgets('e-ink: a stored pick overrides detection', (t) async {
     await boot(t, prefs: {'kalkal-display': 'eink'});
-    expect(DisplayMode.eink.value, isFalse);
-    expect(find.byType(EinkFrame), findsNothing);
-    final sp = await SharedPreferences.getInstance();
-    expect(sp.containsKey('kalkal-display'), isFalse);
+    expect(DisplayMode.eink.value, isTrue);
+    expect(find.byType(EinkFrame), findsOneWidget);
+    DisplayMode.apply(false);
   });
 
-  testWidgets('settings: no display-mode choice; variants reset to defaults',
+  testWidgets('settings: "E-ink?" unfolds Automatic / Standard / E-ink',
+      (t) async {
+    t.view.physicalSize = const Size(390, 1400);
+    await boot(t);
+    t.view.physicalSize = const Size(390, 1400);
+    await t.tap(find.text('More'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('SETTINGS').last);
+    await t.pumpAndSettle();
+    expect(find.text('E-ink'), findsNothing);
+    await t.tap(find.text('E-ink?'));
+    await t.pump();
+    expect(find.text('No e-ink screen detected on this device.'), findsOneWidget);
+    await t.tap(find.text('E-ink'));
+    await t.pump();
+    expect(DisplayMode.eink.value, isTrue);
+    expect(Prefs.instance.displayChoice, 'eink');
+    await t.tap(find.text('Automatic'));
+    await t.pump();
+    expect(DisplayMode.eink.value, isFalse);
+    expect(Prefs.instance.displayChoice, isNull);
+    await t.tap(find.text('Standard'));
+    await t.pump();
+    expect(Prefs.instance.displayChoice, 'normal');
+  });
+
+  testWidgets('settings: one-line variant rows; variants reset to defaults',
       (t) async {
     await boot(t, prefs: {'kalkal-seleucid-variant': 'Babylonian'});
     await t.tap(find.text('More'));
     await t.pumpAndSettle();
     await t.tap(find.text('SETTINGS').last);
     await t.pumpAndSettle();
-    expect(find.text('E-ink'), findsNothing);
     expect(find.text('English'), findsOneWidget);
     expect(find.text('Seleucid'), findsOneWidget);
     expect(find.text('Babylonian'), findsOneWidget);

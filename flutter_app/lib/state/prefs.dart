@@ -72,10 +72,15 @@ class Prefs {
 
   set lang(String v) => _sp.setString('kalkal-lang', v);
 
-  // ---- display mode: detected only; drop the old manual pick ----
-  void clearLegacyDisplayChoice() {
-    if (_sp.containsKey('kalkal-display')) _sp.remove('kalkal-display');
+  // ---- display mode (kalkal-display): 'eink' | 'normal' | null = auto ----
+  String? get displayChoice {
+    final v = _sp.getString('kalkal-display');
+    return (v == 'eink' || v == 'normal') ? v : null;
   }
+
+  set displayChoice(String? v) => v == null
+      ? _sp.remove('kalkal-display')
+      : _sp.setString('kalkal-display', v);
 
   // ---- last source calendar (kalkal-from-cal), default hijri ----
   String get fromCal {

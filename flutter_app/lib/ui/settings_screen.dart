@@ -1,9 +1,10 @@
 // Settings page: language + per-calendar variants, persisted under the same
 // keys as the web localStorage. Layout from the UX series kalkal-ustawienia-ux
 // (2026-11-29): Archivo throughout, page title on the phone, language by name,
-// no display-mode choice (e-ink is detected, never picked), one-line variant
-// rows with a group heading and a reset link, sheet with handle, highlighted
-// current row, date on the right and a "default" tag.
+// one-line variant rows with a group heading and a reset link, sheet with
+// handle, highlighted current row, date on the right and a "default" tag.
+// E-ink is detected by default; a discreet "E-ink?" entry at the very bottom
+// unfolds Automatic / Standard / E-ink for readers the detection misses.
 
 import 'package:flutter/material.dart';
 
@@ -11,6 +12,7 @@ import '../engine/cal.dart';
 import '../engine/registry.dart';
 import '../i18n/i18n.dart';
 import '../i18n/pages_i18n.dart';
+import '../state/display.dart';
 import '../state/prefs.dart';
 import 'tokens.dart';
 
@@ -32,6 +34,11 @@ const _kRowActive = Color(0xFFEEF1FF);
 
 class _SettingsScreenState extends State<SettingsScreen> {
   String get _lang => widget.lang;
+
+  // A forced mode keeps the "E-ink?" entry open, so it is clear why. Static:
+  // switching e-ink wraps the app in a new frame, which rebuilds this state.
+  static bool? _einkOpenMemo;
+  bool get _einkOpen => _einkOpenMemo ?? Prefs.instance.displayChoice != null;
 
   static const _langOptions = [
     ('en', 'English'),
@@ -114,6 +121,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: _variantList(calId),
                 ),
               if (_anyChanged) _resetLink(),
+              _einkSection(wide),
             ] else ...[
               _groupHeading(I18n.t(_lang, 'settingsVariantsHeading'), wide),
               _groupDesc(I18n.t(_lang, 'settingsVariantsDesc'), wide),
@@ -122,6 +130,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Padding(
                     padding: const EdgeInsets.only(top: 14),
                     child: _resetLink()),
+              const SizedBox(height: 28),
+              _einkSection(wide),
             ],
           ],
         ),
@@ -142,6 +152,64 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   weight: FontWeight.w900, letterSpacing: 2, height: 1.25)),
         ),
       );
+
+  // Bottom entry "E-ink?" that unfolds the three display modes.
+  Widget _einkSection(bool wide) {
+    final choice = Prefs.instance.displayChoice;
+    void pick(String? c) => setState(() => DisplayMode.choose(c));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InkWell(
+          onTap: () => setState(() => _einkOpenMemo = !_einkOpen),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(I18n.t(_lang, 'settingsEinkToggle'),
+                    style: sans(kTsMeta,
+                        weight: FontWeight.w600, color: kInk600)),
+                const SizedBox(width: 6),
+                AnimatedRotation(
+                  turns: _einkOpen ? 0.5 : 0,
+                  duration: const Duration(milliseconds: 150),
+                  child: Text('▾',
+                      style: mono(kTsMeta,
+                          weight: FontWeight.w700, color: kInk600)),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (_einkOpen) ...[
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              _pill(I18n.t(_lang, 'displayAuto'), choice == null, wide,
+                  () => pick(null)),
+              _pill(I18n.t(_lang, 'displayStandard'), choice == 'normal', wide,
+                  () => pick('normal')),
+              _pill(I18n.t(_lang, 'displayEink'), choice == 'eink', wide,
+                  () => pick('eink')),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(
+                I18n.t(
+                    _lang,
+                    DisplayMode.detected
+                        ? 'settingsEinkDetectedYes'
+                        : 'settingsEinkDetectedNo'),
+                style: sans(wide ? 12.8 : 13, color: kInk600, height: 1.4)),
+          ),
+        ],
+      ],
+    );
+  }
 
   Widget _resetLink() => Align(
         alignment: Alignment.centerLeft,

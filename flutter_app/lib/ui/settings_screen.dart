@@ -1,5 +1,9 @@
-// Settings page — settings.html port (§6): language + per-calendar variant
-// pill groups, persisted under the same keys as the web localStorage.
+// Settings page: language + per-calendar variants, persisted under the same
+// keys as the web localStorage. Layout from the UX series kalkal-ustawienia-ux
+// (2026-11-29): Archivo throughout, page title on the phone, language by name,
+// no display-mode choice (e-ink is detected, never picked), one-line variant
+// rows with a group heading and a reset link, sheet with handle, highlighted
+// current row, date on the right and a "default" tag.
 
 import 'package:flutter/material.dart';
 
@@ -7,7 +11,6 @@ import '../engine/cal.dart';
 import '../engine/registry.dart';
 import '../i18n/i18n.dart';
 import '../i18n/pages_i18n.dart';
-import '../state/display.dart';
 import '../state/prefs.dart';
 import 'tokens.dart';
 
@@ -24,22 +27,55 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
+/// Light signal tint behind the current variant row (white in e-ink).
+const _kRowActive = Color(0xFFEEF1FF);
+
 class _SettingsScreenState extends State<SettingsScreen> {
   String get _lang => widget.lang;
 
   static const _langOptions = [
-    ('en', 'EN — English'),
-    ('pl', 'PL — Polski'),
-    ('eo', 'EO — Esperanto'),
+    ('en', 'English'),
+    ('pl', 'Polski'),
+    ('eo', 'Esperanto'),
   ];
 
-  // (calId, settings heading key, variant ids)
+  // (calId, heading key, description key, short name key)
   static const _variantGroups = [
-    ('hijri', 'settingsHijriHeading', 'settingsHijriDesc'),
-    ('byzantine', 'settingsByzantineHeading', 'settingsByzantineDesc'),
-    ('seleucid', 'settingsSeleucidHeading', 'settingsSeleucidDesc'),
-    ('yazdgerdi', 'settingsYazdgerdiHeading', 'settingsYazdgerdiDesc'),
+    ('hijri', 'settingsHijriHeading', 'settingsHijriDesc', 'settingsHijriShort'),
+    ('byzantine', 'settingsByzantineHeading', 'settingsByzantineDesc',
+        'settingsByzantineShort'),
+    ('seleucid', 'settingsSeleucidHeading', 'settingsSeleucidDesc',
+        'settingsSeleucidShort'),
+    ('yazdgerdi', 'settingsYazdgerdiHeading', 'settingsYazdgerdiDesc',
+        'settingsYazdgerdiShort'),
   ];
+
+  // The registry lists each calendar's factory default first; `defaultVariant`
+  // itself follows the user's pick, so it cannot tell "changed" apart.
+  static String _factoryVariant(String calId) =>
+      kWebCalendars[calId]!.variants!.first;
+
+  static String _currentVariant(String calId) {
+    final cal = kWebCalendars[calId]!;
+    return Prefs.instance.variantFor(calId) ?? cal.defaultVariant;
+  }
+
+  bool get _anyChanged => _variantGroups
+      .any((g) => _currentVariant(g.$1) != _factoryVariant(g.$1));
+
+  void _pick(String calId, String v) {
+    final cal = kWebCalendars[calId]!;
+    Prefs.instance.setVariant(calId, v);
+    cal.variant = v;
+    cal.defaultVariant = v;
+  }
+
+  void _resetVariants() {
+    for (final g in _variantGroups) {
+      _pick(g.$1, _factoryVariant(g.$1));
+    }
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +87,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: ListView(
           padding: wide
               ? const EdgeInsets.fromLTRB(40, 40, 40, 40)
-              : const EdgeInsets.fromLTRB(10, 12, 10, 20),
+              : const EdgeInsets.fromLTRB(10, 16, 10, 20),
           children: [
+            if (!wide) _pageTitle(),
             _group(
               wide: wide,
               heading: I18n.t(_lang, 'language'),
@@ -68,45 +105,71 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            _group(
-              wide: wide,
-              heading: I18n.t(_lang, 'settingsDisplayHeading'),
-              desc: I18n.t(_lang, 'settingsDisplayDesc'),
-              child: ValueListenableBuilder<bool>(
-                valueListenable: DisplayMode.eink,
-                builder: (context, eink, _) => Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    _pill(I18n.t(_lang, 'displayStandard'), !eink, wide,
-                        () => DisplayMode.choose(false)),
-                    _pill(I18n.t(_lang, 'displayEink'), eink, wide,
-                        () => DisplayMode.choose(true)),
-                  ],
-                ),
-              ),
-            ),
-            if (wide)
-              for (final (calId, headingKey, descKey) in _variantGroups)
+            if (wide) ...[
+              for (final (calId, headingKey, descKey, _) in _variantGroups)
                 _group(
                   wide: wide,
                   heading: I18n.t(_lang, headingKey),
                   desc: I18n.t(_lang, descKey),
                   child: _variantList(calId),
-                )
-            else
+                ),
+              if (_anyChanged) _resetLink(),
+            ] else ...[
+              _groupHeading(I18n.t(_lang, 'settingsVariantsHeading'), wide),
+              _groupDesc(I18n.t(_lang, 'settingsVariantsDesc'), wide),
               _variantRowsCard(),
+              if (_anyChanged)
+                Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: _resetLink()),
+            ],
           ],
         ),
       ),
     );
   }
 
+  // Phone: underlined page title, like the headings on the sub-pages.
+  Widget _pageTitle() => Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          margin: const EdgeInsets.only(top: 4, bottom: 22),
+          padding: const EdgeInsets.only(bottom: 4),
+          decoration: const BoxDecoration(
+              border: Border(bottom: BorderSide(color: kInk, width: 3))),
+          child: Text(I18n.t(_lang, 'settings').toUpperCase(),
+              style: mono(20,
+                  weight: FontWeight.w900, letterSpacing: 2, height: 1.25)),
+        ),
+      );
+
+  Widget _resetLink() => Align(
+        alignment: Alignment.centerLeft,
+        child: InkWell(
+          onTap: _resetVariants,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              widthFactor: 1,
+              child: Text(
+                I18n.t(_lang, 'settingsResetVariants'),
+                style: sans(kTsMeta, weight: FontWeight.w600, color: kSignal)
+                    .copyWith(
+                  decoration: TextDecoration.underline,
+                  decorationColor: kSignal,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
   // Radio rows of one variant group (name, description, optional example).
   // [afterPick] runs after the choice is stored — the phone sheet closes.
   Widget _variantList(String calId, {VoidCallback? afterPick}) {
     final cal = kWebCalendars[calId]!;
-    final current = Prefs.instance.variantFor(calId) ?? cal.defaultVariant;
+    final current = _currentVariant(calId);
     final items = PagesI18n.calendarVariantItems[_lang]?[calId] ??
         PagesI18n.calendarVariantItems['en']?[calId] ??
         const <String>[];
@@ -123,11 +186,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ? _hijriVariantExample(cal.variants![i])
                 : null,
             active: cal.variants![i] == current,
+            isDefault: cal.variants![i] == _factoryVariant(calId),
             onTap: () {
-              final v = cal.variants![i];
-              Prefs.instance.setVariant(calId, v);
-              cal.variant = v;
-              cal.defaultVariant = v;
+              _pick(calId, cal.variants![i]);
               setState(() {});
               afterPick?.call();
             },
@@ -136,8 +197,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  // Phone: one card, one row per variant group (heading + current variant);
-  // a tap opens a sheet with the full list and descriptions (TASK-1).
+  // Phone: one card, one line per variant group (calendar left, current
+  // variant right); a tap opens a sheet with the full list (TASK-1).
   Widget _variantRowsCard() {
     return Container(
       decoration: slabDecoration(shadow: 4),
@@ -147,32 +208,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
           for (var i = 0; i < _variantGroups.length; i++) ...[
             if (i > 0) Container(height: 2, color: kSurface2),
             Builder(builder: (context) {
-              final (calId, headingKey, _) = _variantGroups[i];
-              final cal = kWebCalendars[calId]!;
-              final current =
-                  Prefs.instance.variantFor(calId) ?? cal.defaultVariant;
+              final (calId, _, _, shortKey) = _variantGroups[i];
               return InkWell(
                 onTap: () => _openVariantSheet(_variantGroups[i]),
                 child: Container(
-                  constraints: const BoxConstraints(minHeight: 64),
+                  constraints: const BoxConstraints(minHeight: 56),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: Row(
                     children: [
+                      Text(I18n.t(_lang, shortKey),
+                          style: sans(kTsBody, weight: FontWeight.w700)),
+                      const SizedBox(width: 12),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(I18n.t(_lang, headingKey).toUpperCase(),
-                                style: mono(kTsMeta,
-                                    weight: FontWeight.w800,
-                                    letterSpacing: 1.2)),
-                            const SizedBox(height: 4),
-                            Text(_variantName(current),
-                                style: mono(kTsMeta, color: kSignal)),
-                          ],
-                        ),
+                        child: Text(_variantName(_currentVariant(calId)),
+                            textAlign: TextAlign.end,
+                            style: sans(kTsMeta, color: kSignal)),
                       ),
+                      const SizedBox(width: 10),
                       Text('›', style: mono(20, weight: FontWeight.w700)),
                     ],
                   ),
@@ -185,9 +238,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  Future<void> _openVariantSheet((String, String, String) g) {
-    final (calId, headingKey, descKey) = g;
-    return showModalBottomSheet<void>(
+  Future<void> _openVariantSheet((String, String, String, String) g) async {
+    final (calId, headingKey, descKey, _) = g;
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: kSurface,
@@ -197,16 +250,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       builder: (ctx) => SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(I18n.t(_lang, headingKey).toUpperCase(),
-                  style: mono(kTsMeta, weight: FontWeight.w800, letterSpacing: 1.8)),
+              // Drag handle: the sheet can be swiped down.
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 14),
+                  color: kInk,
+                ),
+              ),
+              Text(I18n.t(_lang, headingKey),
+                  style: sans(18, weight: FontWeight.w700, height: 1.3)),
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 12),
                 child: Text(I18n.t(_lang, descKey),
-                    style: mono(kTsBody, color: kInk600, height: 1.45)),
+                    style: sans(kTsBody, color: kInk700, height: 1.45)),
               ),
               _variantList(calId, afterPick: () => Navigator.of(ctx).pop()),
             ],
@@ -214,6 +276,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ),
     );
+    if (mounted) setState(() {}); // the reset link may appear or go
   }
 
   static const _variantNameKeys = {
@@ -252,48 +315,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(tpl.replaceAll('{m}', m),
-          style: mono(kTsMeta, weight: FontWeight.w700, color: kSignal, height: 1.4)),
+          style: sans(kTsMeta, weight: FontWeight.w700, color: kSignal, height: 1.4)),
     );
   }
 
-  // Radio row of the web: round marker, name + description, example in signal blue.
+  // Small outlined caps tag ("default") after a variant name.
+  Widget _defaultTag() => Container(
+        margin: const EdgeInsets.only(left: 8, top: 3),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+        decoration: BoxDecoration(border: Border.all(color: kInk400)),
+        child: Text(I18n.t(_lang, 'variantDefaultTag').toUpperCase(),
+            style: sans(11,
+                weight: FontWeight.w700, color: kInk600, letterSpacing: 0.5)),
+      );
+
+  // Radio row: round marker, name (+ default tag) with the example date on
+  // the right, description below; the current row is tinted with a signal
+  // rule on the left.
   Widget _variantRow({
     required String name,
     required String desc,
     required bool active,
+    required bool isDefault,
     required VoidCallback onTap,
     String? example,
   }) {
     final wide = isWide(context);
-    final text = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(name, style: mono(kTsBody, weight: FontWeight.w700, height: 1.5)),
-        if (desc.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(desc,
-                style: sans(wide ? 12.8 : kTsMeta, color: kInk700, height: 1.5)),
-          ),
-      ],
-    );
-    final ex = example == null
-        ? null
-        : Text(example,
-            style: mono(kTsMeta, weight: FontWeight.w700, color: kSignal));
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11.2),
-        decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: Color(0xFFA8A8A2)))),
+        padding: EdgeInsets.fromLTRB(active ? 12 : 0, 11.2, active ? 8 : 0, 11.2),
+        decoration: BoxDecoration(
+          color: active ? _kRowActive : null,
+          border: const Border(bottom: BorderSide(color: Color(0xFFA8A8A2))),
+        ),
+        foregroundDecoration: active
+            ? const BoxDecoration(
+                border: Border(left: BorderSide(color: kSignal, width: 4)))
+            : null,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               width: 16,
               height: 16,
-              margin: const EdgeInsets.only(top: 2),
+              margin: const EdgeInsets.only(top: 4),
               padding: const EdgeInsets.all(2.5),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -308,22 +374,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: wide || ex == null
-                  ? text
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [text, const SizedBox(height: 4), ex],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(name,
+                                style: sans(kTsBody,
+                                    weight: FontWeight.w700, height: 1.5)),
+                            if (isDefault) _defaultTag(),
+                          ],
+                        ),
+                      ),
+                      if (example != null)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12, top: 3),
+                          child: Text(example,
+                              style: sans(kTsMeta,
+                                  weight: FontWeight.w700, color: kSignal)),
+                        ),
+                    ],
+                  ),
+                  if (desc.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(desc,
+                          style: sans(wide ? 12.8 : kTsMeta,
+                              color: kInk700, height: 1.5)),
                     ),
+                ],
+              ),
             ),
-            if (wide && ex != null)
-              Padding(padding: const EdgeInsets.only(left: 16), child: ex),
           ],
         ),
       ),
     );
   }
 
-  // Flat group: grey caps heading, optional description, content, heavy rule below.
+  Widget _groupHeading(String text, bool wide) => Padding(
+        padding: const EdgeInsets.only(bottom: 9.6),
+        child: Text(text,
+            style: sans(wide ? 13 : kTsMeta,
+                weight: FontWeight.w700, color: kInk700)),
+      );
+
+  Widget _groupDesc(String text, bool wide) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(text,
+            style: sans(wide ? 12.8 : kTsMeta, color: kInk600, height: 1.5)),
+      );
+
+  // Flat group: heading, optional description, content, heavy rule below.
   Widget _group({
     required bool wide,
     required String heading,
@@ -338,20 +444,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 9.6),
-            child: Text(heading.toUpperCase(),
-                style: mono(wide ? 10.4 : kTsCaption,
-                    weight: FontWeight.w700,
-                    color: kInk600,
-                    letterSpacing: 1.25)),
-          ),
-          if (desc != null && desc.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(desc,
-                  style: sans(wide ? 12.8 : kTsMeta, color: kInk600, height: 1.5)),
-            ),
+          _groupHeading(heading, wide),
+          if (desc != null && desc.isNotEmpty) _groupDesc(desc, wide),
           child,
         ],
       ),
@@ -371,7 +465,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         child: Text(
           label,
-          style: mono(wide ? 11.2 : kTsMeta,
+          style: sans(wide ? 12 : kTsMeta,
               weight: FontWeight.w600, color: active ? kWhite : kInk600),
         ),
       ),

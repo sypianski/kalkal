@@ -12,11 +12,12 @@ import 'package:kalkal/ui/tokens.dart';
 import 'package:kalkal/state/display.dart';
 import 'package:kalkal/state/prefs.dart';
 
-Future<void> boot(WidgetTester t, {Map<String, Object> prefs = const {}}) async {
+Future<void> boot(WidgetTester t,
+    {Map<String, Object> prefs = const {}, bool eink = false}) async {
   SharedPreferences.setMockInitialValues({'kalkal-lang': 'en', ...prefs});
   await Prefs.init();
-  await DisplayMode.init(detect: () async => false);
-  addTearDown(() => DisplayMode.choose(false));
+  await DisplayMode.init(detect: () async => eink);
+  addTearDown(() => DisplayMode.apply(false));
   t.view.physicalSize = const Size(390, 844);
   t.view.devicePixelRatio = 1.0;
   addTearDown(t.view.reset);
@@ -46,8 +47,9 @@ void main() {
     expect(find.text('METHODOLOGY'), findsOneWidget);
     await t.tap(find.text('SETTINGS').last);
     await t.pumpAndSettle();
-    // Settings on the phone: one row per variant group.
-    expect(find.textContaining('HIJRI'), findsWidgets);
+    // Settings on the phone: page title, one row per variant group.
+    expect(find.text('SETTINGS'), findsWidgets);
+    expect(find.text('Hijri'), findsWidgets);
   });
 
   testWidgets('picked calendars show up under "Recent"', (t) async {
@@ -165,11 +167,10 @@ void main() {
     expect(find.textContaining('14 December – 11 January 2024'), findsOneWidget);
   });
 
-  testWidgets('e-ink: stored choice turns the black-and-white frame on',
+  testWidgets('e-ink: a detected e-ink screen turns the black-and-white frame on',
       (t) async {
     t.view.physicalSize = const Size(390, 1800);
-    await boot(t, prefs: {
-      'kalkal-display': 'eink',
+    await boot(t, eink: true, prefs: {
       'kalkal-history': hist({'year': 1445, 'month': 9, 'day': 10}),
     });
     t.view.physicalSize = const Size(390, 1800);
@@ -182,27 +183,39 @@ void main() {
     expect(find.text('20 March'), findsOneWidget);
     expect(t.takeException(), isNull);
     // The binding checks timeDilation before tear-downs run.
-    DisplayMode.choose(false);
+    DisplayMode.apply(false);
   });
 
-  testWidgets('e-ink: Settings pills switch the mode and store the choice',
+  testWidgets('e-ink: an old manual pick is dropped, detection decides',
       (t) async {
-    await boot(t);
+    await boot(t, prefs: {'kalkal-display': 'eink'});
     expect(DisplayMode.eink.value, isFalse);
     expect(find.byType(EinkFrame), findsNothing);
+    final sp = await SharedPreferences.getInstance();
+    expect(sp.containsKey('kalkal-display'), isFalse);
+  });
+
+  testWidgets('settings: no display-mode choice; variants reset to defaults',
+      (t) async {
+    await boot(t, prefs: {'kalkal-seleucid-variant': 'Babylonian'});
     await t.tap(find.text('More'));
     await t.pumpAndSettle();
     await t.tap(find.text('SETTINGS').last);
     await t.pumpAndSettle();
-    await t.tap(find.text('E-ink'));
+    expect(find.text('E-ink'), findsNothing);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('Seleucid'), findsOneWidget);
+    expect(find.text('Babylonian'), findsOneWidget);
+    await t.tap(find.text('Restore default variants'));
     await t.pump();
-    expect(DisplayMode.eink.value, isTrue);
-    expect(Prefs.instance.displayChoice, 'eink');
-    expect(find.byType(EinkFrame), findsOneWidget);
-    await t.tap(find.text('Standard'));
-    await t.pump();
-    expect(DisplayMode.eink.value, isFalse);
-    expect(Prefs.instance.displayChoice, 'normal');
+    expect(Prefs.instance.variantFor('seleucid'), 'Macedonian');
+    expect(find.text('Macedonian'), findsOneWidget);
+    expect(find.text('Restore default variants'), findsNothing);
+    // The sheet marks the factory default.
+    await t.tap(find.text('Hijri'));
+    await t.pumpAndSettle();
+    expect(find.text('DEFAULT'), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 
   test('recentCals keeps 3, newest first, no duplicates', () async {

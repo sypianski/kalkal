@@ -74,7 +74,7 @@ void main() {
     // Settings (under "More" on the phone): switch language and back.
     await tapIf(tester, label(MobileI18n.t('en', 'more')).last, 2);
     await tapIf(tester, label(I18n.t('en', 'settings')).last, 3);
-    await tapIf(tester, find.text('PL — Polski'), 3);
-    await tapIf(tester, find.text('EN — English'), 3);
+    await tapIf(tester, find.text('Polski'), 3);
+    await tapIf(tester, find.text('English'), 3);
   });
 }

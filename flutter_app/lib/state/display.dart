@@ -1,9 +1,11 @@
 // Display mode: standard or e-ink — the Flutter counterpart of js/display.js
 // and css/eink.css. E-ink = pure black on white, larger text, no animations.
 //
-// Choice: Prefs 'kalkal-display' = 'eink' | 'normal'. Without a choice the
-// mode follows the device: the Android side reports known e-ink makers
-// (Onyx/Boox, Bigme, …) — Flutter has no `update: slow` media query.
+// The mode is never picked by the user (UX series kalkal-ustawienia-ux,
+// 2026-11-29: "the app detects it and adapts"): the Android side reports known
+// e-ink makers (Onyx/Boox, Bigme, …) — Flutter has no `update: slow` media
+// query. A choice stored by older builds ('kalkal-display') is dropped, so
+// nobody stays stuck in a mode the Settings no longer offer.
 
 import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:flutter/services.dart';
@@ -19,19 +21,12 @@ class DisplayMode {
 
   static const _channel = MethodChannel('app.sypianski.kalkal/display');
 
-  /// Reads the stored choice (or asks the device) — call once at start-up.
-  /// [detect] replaces the device query (widget tests have no native side and
-  /// a platform-channel call would never complete under fake async).
+  /// Asks the device — call once at start-up. [detect] replaces the device
+  /// query (widget tests have no native side and a platform-channel call
+  /// would never complete under fake async).
   static Future<void> init({Future<bool> Function()? detect}) async {
-    final choice = Prefs.instance.displayChoice;
-    final on = choice != null ? choice == 'eink' : await (detect ?? _detect)();
-    _apply(on);
-  }
-
-  /// A user pick from Settings; it overrides auto-detection from now on.
-  static void choose(bool on) {
-    Prefs.instance.displayChoice = on ? 'eink' : 'normal';
-    _apply(on);
+    Prefs.instance.clearLegacyDisplayChoice();
+    apply(await (detect ?? _detect)());
   }
 
   static Future<bool> _detect() async {
@@ -42,7 +37,9 @@ class DisplayMode {
     }
   }
 
-  static void _apply(bool on) {
+  /// Switches the look; only start-up detection and tests call it.
+  @visibleForTesting
+  static void apply(bool on) {
     eink.value = on;
     // Every animation, sheet slide and ripple finishes in one frame: each
     // intermediate frame would be a visible panel refresh.

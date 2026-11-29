@@ -8306,3 +8306,133 @@ body[data-page="calendars"] .cal-toc-link:hover::before { color: var(--on-signal
 @media (min-width: 601px) {
   .converter-form .input-cal { font-size: 0.85rem; letter-spacing: 0.02em; }
 }
+
+/* ============================================================
+   TELEFON: skala typograficzna ≥12 px (kalkal-flutter ma ją od 29 XI 2026)
+   Wygenerowane z rzeczywistych rozmiarów przy 390 px: etykiety 12, tekst pomocniczy 14,
+   tabele 12/13, treść ciągła 16 w Noto Sans. Poniżej 12 px nic nie schodzi.
+   ============================================================ */
+@media (max-width: 600px) {
+  .cal-variants th { font-size: 0.75rem; }
+  .cal-toc-list li.cal-toc-group { font-size: 0.75rem; }
+  .cal-formula-heading { font-size: 0.75rem; }
+  .cal-formula-code { font-size: 0.75rem; }
+  .meth-coverage th { font-size: 0.75rem; }
+  .cal-group-label { font-size: 0.75rem; }
+  .astro-btn { font-size: 0.75rem; }
+  .astro-pill-summary { font-size: 0.75rem; }
+  .eclipse-map-link { font-size: 0.75rem; }
+  .ecl-map-legend { font-size: 0.75rem; }
+  .ecl-type-badge { font-size: 0.75rem; }
+  .ecl-source { font-size: 0.75rem; }
+  .result-header-cal { font-size: 0.75rem; }
+  .result-header-src { font-size: 0.75rem; }
+  .astro-hints { font-size: 0.75rem; }
+  .astro-content .astro-detail { font-size: 0.75rem; }
+  .astro-content .astro-note { font-size: 0.75rem; }
+  .astro-content .result-eclipse .eclipse-note { font-size: 0.75rem; }
+  .astro-content .result-eclipse .eclipse-map-link { font-size: 0.75rem; }
+  .astro-content .result-meta { font-size: 0.75rem; }
+  .breakdown-toggle { font-size: 0.75rem; }
+  .bridge-label { font-size: 0.75rem; }
+  .bridge-src-detail { font-size: 0.75rem; }
+  .copy-box-help { font-size: 0.75rem; }
+  .range-detail { font-size: 0.75rem; }
+  .range-cal-label { font-size: 0.75rem; }
+  .result-panel .result-label { font-size: 0.75rem; }
+  .result-panel .result-variant-bar .variant-btn { font-size: 0.75rem; }
+  .result-panel .year-table th { font-size: 0.75rem; }
+  .result-panel .calendar-tag { font-size: 0.75rem; }
+  .history-clear { font-size: 0.75rem; }
+  .intro-features li { font-size: 0.75rem; }
+  .install-text { font-size: 0.75rem; }
+  .result-dow { font-size: 0.75rem; }
+  .year-table th { font-size: 0.75rem; }
+  .dyn-table th { font-size: 0.75rem; }
+  .settings-label { font-size: 0.75rem; }
+  .settings-lang-btn { font-size: 0.75rem; }
+  .settings-variant-btn { font-size: 0.75rem; }
+  .settings-row--variants .settings-variant-btn { font-size: 0.75rem; }
+  .form-field--cal::before { font-size: 0.75rem; }
+  .form-field--year::before { font-size: 0.75rem; }
+  .refine-field:first-child::before { font-size: 0.75rem; }
+  .refine-field:nth-child(2)::before { font-size: 0.75rem; }
+  .to-calendar-field::before { font-size: 0.75rem; }
+  .result-panel::before { font-size: 0.75rem; }
+  .colophon-band { font-size: 0.75rem; }
+  .meth-toc-list a::before { font-size: 0.75rem; }
+  .meth-coverage { font-size: 0.8125rem; }
+  .meth-coverage td { font-size: 0.8125rem; }
+  .meth-coverage td:first-child { font-size: 0.8125rem; }
+  .meth-coverage .cov-y { font-size: 0.8125rem; }
+  .meth-coverage .cov-p { font-size: 0.8125rem; }
+  .meth-coverage .cov-var { font-size: 0.8125rem; }
+  .ecl-table .ecl-nasa { font-size: 0.8125rem; }
+  .result-panel .year-table .date-cell { font-size: 0.8125rem; }
+  .year-table td { font-size: 0.8125rem; }
+  .dyn-table td:first-child { font-size: 0.8125rem; }
+  .lang-btn { font-size: 0.875rem; }
+  .cal-variant-leaps { font-size: 0.875rem; }
+  .cal-card .cal-source { font-size: 0.875rem; }
+  .cal-month-item { font-size: 0.875rem; }
+  .cal-variants { font-size: 0.875rem; }
+  .cal-variants .variant-years { font-size: 0.875rem; }
+  .cal-toc-link { font-size: 0.875rem; }
+  .cal-toc-link::before { font-size: 0.875rem; }
+  .meth-link-desc { font-size: 0.875rem; }
+  .back-link { font-size: 0.875rem; }
+  .cal-item { font-size: 0.875rem; }
+  .form-error { font-size: 0.875rem; }
+  .result-note { font-size: 0.875rem; }
+  .contextual-list .contextual-dates { font-size: 0.875rem; }
+  .eclipse-note { font-size: 0.875rem; }
+  .ecl-map-note { font-size: 0.875rem; }
+  .astro-content .astro-text { font-size: 0.875rem; }
+  .bridge-tgt-detail { font-size: 0.875rem; }
+  .intro-step { font-size: 0.875rem; }
+  .dyn-section-label { font-size: 0.875rem; }
+  .dyn-date-ah { font-size: 0.875rem; }
+  .dyn-date-ce { font-size: 0.875rem; }
+  .dyn-note { font-size: 0.875rem; }
+  .dyn-source { font-size: 0.875rem; }
+  .about-stars { font-size: 0.875rem; }
+  .about-foot { font-size: 0.875rem; }
+  .intro-steps li { font-size: 0.875rem; }
+  .intro-steps li::before { font-size: 0.875rem; }
+  .bridge-eq { font-size: 0.875rem; }
+  .copy-trio-btn { font-size: 0.875rem; }
+  .cal-group-count { font-size: 0.875rem; }
+  body[data-page="calendars"] .cal-formula-heading { font-size: 0.875rem; }
+  body[data-page="settings"] .settings-example { font-size: 0.875rem; }
+  body[data-page="settings"] .settings-variant-desc { font-size: 0.875rem; }
+  body[data-page="settings"] .settings-variant-example { font-size: 0.875rem; }
+  .refine-input::placeholder { font-size: 0.875rem; }
+  .cal-card p { font-size: 1rem; }
+  .cal-card .cal-months { font-size: 1rem; }
+  .cal-variants-divergence { font-size: 1rem; }
+  .cal-card .cal-warning { font-size: 1rem; }
+  .meth-body { font-size: 1rem; }
+  .meth-body2 { font-size: 1rem; }
+  .meth-note { font-size: 1rem; }
+  .meth-warning { font-size: 1rem; }
+  .ecl-featured p { font-size: 1rem; }
+  .astro-detail { font-size: 1rem; }
+  .result-panel .year-info { font-size: 1rem; }
+  .history-empty { font-size: 1rem; }
+  .history-empty-instruction { font-size: 1rem; }
+  .about-cite { font-size: 1rem; }
+  .about-cite, .cal-card .cal-warning, .cal-card p, .cal-variants-divergence, .ecl-featured p,
+  .history-empty-instruction, .meth-body, .meth-body2, .meth-note, .meth-warning, .intro-steps li, .intro-step {
+    font-family: 'Noto Sans', 'Charis SIL', 'Amiri', 'Noto Sans Mono', sans-serif;
+  }
+}
+
+@media (max-width: 600px) {
+  :root { --text-label: 0.75rem; } /* 12 px zamiast 11: etykiety, nawigacja, tagi, nagłówki tabel */
+  .cal-formula-code,
+  .cal-formula-math p { font-size: 0.875rem; }
+  .settings-page-heading,
+  .footer-note { font-size: 0.75rem; }
+  /* link „about … calendar →” pod polem: cel dotyku ≥ 44 px */
+  .cal-desc-link { display: inline-flex; align-items: center; min-height: 44px; }
+}

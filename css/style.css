@@ -8717,3 +8717,14 @@ pre, code, kbd, samp { font-family: var(--font-code); }
   .about-cite-copy::after { content: ""; position: absolute; inset: 0; }
   .about-foot { margin-block-start: 14px; padding-block-start: 10px; }
 }
+
+/* Stopka ekranu Autor: prywatność, licencje, numer wersji (jak we Flutterze) */
+.about-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.about-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.about-foot .about-ver {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-600);
+}
+.about-foot .about-ver[hidden] { display: none; }

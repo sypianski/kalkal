@@ -74,7 +74,11 @@
               <button type="button" class="about-cite-copy" id="cite-copy" data-about="citeCopy">Kopiuj</button>
             </div>
 
-            <p class="about-foot"><a href="privacy.html" data-about="privacy">Polityka prywatności</a></p>
+            <p class="about-foot">
+              <a href="privacy.html" data-about="privacy">Polityka prywatności</a>
+              <a href="licenses.html" data-about="licenses">Licencje open source</a>
+              <span class="about-ver" id="web-ver" hidden></span>
+            </p>
           </div>
 
         </div>
@@ -98,6 +102,17 @@
             if (d && d.stars > 0) { stars.textContent = String(d.stars); stars.hidden = false; }
           })
           .catch(function () { /* keep hidden */ });
+      }
+
+      // Build number = version of the service worker cache (kalkal-vNN); old caches
+      // are deleted on activation, so the highest one is the running build.
+      var ver = document.getElementById('web-ver');
+      if (ver && window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          var n = keys.map(function (k) { var m = /^kalkal-v(\d+)$/.exec(k); return m ? +m[1] : 0; })
+                      .reduce(function (a, b) { return Math.max(a, b); }, 0);
+          if (n) { ver.textContent = 'kalkal web v' + n; ver.hidden = false; }
+        }).catch(function () { /* keep hidden */ });
       }
 
       var btn = document.getElementById('cite-copy');

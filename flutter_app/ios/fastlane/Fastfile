@@ -154,7 +154,7 @@ platform :ios do
       skip_screenshots: false,
       skip_metadata: false,
       submit_for_review: true,
-      automatic_release: false,
+      automatic_release: true,
       force: true
     )
   end
@@ -180,7 +180,7 @@ platform :ios do
       skip_screenshots: false,
       skip_metadata: false,
       submit_for_review: false,
-      automatic_release: false,
+      automatic_release: true,
       force: true
     )
   end
@@ -193,7 +193,7 @@ platform :ios do
       skip_screenshots: false,
       skip_metadata: false,
       submit_for_review: true,
-      automatic_release: false,
+      automatic_release: true,
       force: true
     )
   end

@@ -90,6 +90,29 @@ class Prefs {
 
   set fromCal(String v) => _sp.setString('kalkal-from-cal', v);
 
+  // ---- default calendar pair (kalkal-default-pair) ----
+  // Saved only on request; wins over the last source calendar at startup.
+  ({String from, String to})? get defaultPair {
+    final raw = _sp.getString('kalkal-default-pair');
+    if (raw == null) return null;
+    try {
+      final j = jsonDecode(raw);
+      if (j is! Map) return null;
+      final from = j['from'], to = j['to'];
+      if (!kWebCalendars.containsKey(from) || !kWebCalendars.containsKey(to)) {
+        return null;
+      }
+      return (from: from as String, to: to as String);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  set defaultPair(({String from, String to})? v) => v == null
+      ? _sp.remove('kalkal-default-pair')
+      : _sp.setString(
+          'kalkal-default-pair', jsonEncode({'from': v.from, 'to': v.to}));
+
   // ---- recently picked calendars (kalkal-recent-cals), max 3, newest first.
   // Flutter-only (TASK-1): feeds the "Recent" group of the calendar picker. ----
   static const recentCalsMax = 3;

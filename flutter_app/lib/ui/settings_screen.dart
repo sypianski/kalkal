@@ -112,6 +112,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            if (Prefs.instance.defaultPair case final pair?)
+              _pairGroup(wide, pair),
             if (wide) ...[
               for (final (calId, headingKey, descKey, _) in _variantGroups)
                 _group(
@@ -136,6 +138,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  // Saved default pair (set from the converter). Listed only when there is one,
+  // so the variant rows stay at the top of the screen otherwise.
+  Widget _pairGroup(bool wide, ({String from, String to}) pair) {
+    return _group(
+      wide: wide,
+      heading: I18n.t(_lang, 'settingsPairHeading'),
+      desc: '${I18n.calendarName(_lang, pair.from)} → '
+          '${I18n.calendarName(_lang, pair.to)}',
+      child: _pill(I18n.t(_lang, 'settingsPairRemove'), false, wide,
+          () => setState(() => Prefs.instance.defaultPair = null)),
     );
   }
 

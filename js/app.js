@@ -479,6 +479,51 @@
 
   function updateVariantBar() {}
 
+  // ---- Domyślna para kalendarzy (kalkal-default-pair) ----
+  // Zapisywana tylko świadomym kliknięciem; ma pierwszeństwo przed ostatnio wybranym „Od".
+
+  const PAIR_KEY = 'kalkal-default-pair';
+  const pairBtn = $('#pair-default');
+
+  function readDefaultPair() {
+    try {
+      const p = JSON.parse(kkStore.get(PAIR_KEY));
+      return p && Object.hasOwn(CALENDARS, p.from) && Object.hasOwn(CALENDARS, p.to) ? p : null;
+    } catch { return null; }
+  }
+
+  // Para widoczna w formularzu; puste „Do" znaczy AD, tak jak w convert()
+  function currentPair() {
+    const from = resolveCalendar(fromCalInput.value);
+    const to = toCalInput.value.trim() ? resolveCalendar(toCalInput.value) : CALENDARS.gregorian;
+    return from && to && from.id !== to.id ? { from: from.id, to: to.id } : null;
+  }
+
+  function isDefaultPair(pair) {
+    const saved = readDefaultPair();
+    return !!saved && !!pair && saved.from === pair.from && saved.to === pair.to;
+  }
+
+  function updatePairButton() {
+    const pair = currentPair();
+    pairBtn.hidden = !pair;
+    if (!pair) return;
+    const t = I18N[currentLang];
+    const on = isDefaultPair(pair);
+    pairBtn.classList.toggle('is-default', on);
+    pairBtn.textContent = on ? '★ ' + t.defaultPairSaved : '☆ ' + t.saveDefaultPair;
+  }
+
+  pairBtn.addEventListener('click', () => {
+    const pair = currentPair();
+    if (!pair) return;
+    if (isDefaultPair(pair)) kkStore.remove(PAIR_KEY);
+    else kkStore.set(PAIR_KEY, JSON.stringify(pair));
+    updatePairButton();
+  });
+  // Powrót przyciskiem „wstecz" z Ustawień (bfcache) nie uruchamia skryptu od nowa
+  window.addEventListener('pageshow', updatePairButton);
+
   // ---- Calendar change handler ----
 
   function updateCalDescLink(input, anchorId) {
@@ -501,6 +546,7 @@
   var lastFromCalId = null;
 
   function onCalendarChange(calInput) {
+    updatePairButton();
     if (calInput === fromCalInput) {
       updateEraToggle();
       const srcCal = resolveCalendar(fromCalInput.value);
@@ -880,6 +926,7 @@
     updateCalDescLink(fromCalInput, 'from-cal-desc');
     updateCalDescLink(toCalInput, 'to-cal-desc');
     renderIntroExample();
+    updatePairButton();
     document.title = 'kalkal \u2014 ' + t.appTitle;
     // Re-run conversion so result panel + copy box rebuild in new language
     if (resultPanel.classList.contains('has-result')) convert();
@@ -2771,19 +2818,21 @@
     updateVariantBar(fromVariantsBar, fromCalInput);
     updateMonthSelects();
     updateEraToggle();
+    updatePairButton();
     var yParam = Number(params.get('y'));
     if (Number.isFinite(yParam)) setYearFields(yParam); else $('#from-year').value = params.get('y');
     if (params.get('m')) setMonthByNumber(parseInt(params.get('m'), 10));
     if (params.get('d')) $('#from-day').value = params.get('d');
     convert();
   } else {
-    // Default: last-selected source (or Hijri), Christian Era / Gregorian target (implicit)
+    // Zapisana para domyślna; bez niej ostatnio wybrane „Od" (albo hidżra) i AD jako „Do"
     var t = I18N[currentLang] || I18N.en;
     var storedFrom = kkStore.get('kalkal-from-cal');
-    var defaultFromId = (storedFrom && CALENDARS[storedFrom]) ? storedFrom : 'hijri';
+    var pair = readDefaultPair();
+    var defaultFromId = pair ? pair.from : (storedFrom && CALENDARS[storedFrom]) ? storedFrom : 'hijri';
     fromCalInput.value = t.calendars[defaultFromId] || t.calendars.hijri || 'Hijri';
     // „Do" od początku widoczne i wypełnione (dawniej puste = domyślne AD)
-    toCalInput.value = t.calendars.gregorian || '';
+    toCalInput.value = t.calendars[pair ? pair.to : 'gregorian'] || '';
     onCalendarChange(fromCalInput);
     updateVariantBar(toVariantsBar, toCalInput);
     updateCalDescLink(toCalInput, 'to-cal-desc');

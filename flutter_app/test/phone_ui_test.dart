@@ -26,6 +26,33 @@ Future<void> boot(WidgetTester t,
 }
 
 void main() {
+  testWidgets('saved default pair opens the converter and can be toggled',
+      (t) async {
+    await boot(t, prefs: {
+      'kalkal-from-cal': 'coptic',
+      'kalkal-default-pair': '{"from":"julian","to":"hijri"}',
+    });
+    final saved = find.text('Default calendars');
+    expect(saved, findsOneWidget);
+    await t.ensureVisible(saved);
+    await t.pump();
+    await t.tap(saved);
+    await t.pump();
+    expect(Prefs.instance.defaultPair, isNull);
+    await t.tap(find.text('Save as default'));
+    await t.pump();
+    expect(Prefs.instance.defaultPair, (from: 'julian', to: 'hijri'));
+  });
+
+  testWidgets('broken default pair falls back to the last source calendar',
+      (t) async {
+    await boot(t, prefs: {
+      'kalkal-default-pair': '{"from":"nope","to":"hijri"}',
+    });
+    expect(Prefs.instance.defaultPair, isNull);
+    expect(find.text('Save as default'), findsOneWidget);
+  });
+
   testWidgets('convert folds the form into the result card, Change unfolds it',
       (t) async {
     await boot(t);

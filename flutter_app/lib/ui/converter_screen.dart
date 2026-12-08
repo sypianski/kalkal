@@ -51,7 +51,9 @@ class ConverterScreenState extends State<ConverterScreen> {
   void initState() {
     super.initState();
     Prefs.instance.applyVariants();
-    _fromId = Prefs.instance.fromCal;
+    final pair = Prefs.instance.defaultPair;
+    _fromId = pair?.from ?? Prefs.instance.fromCal;
+    _toId = pair?.to;
     _historyExpanded = Prefs.instance.history.isNotEmpty;
   }
 
@@ -339,6 +341,7 @@ class ConverterScreenState extends State<ConverterScreen> {
             ],
           ),
           _toField(),
+          _pairToggle(),
         ],
       ),
     );
@@ -376,6 +379,39 @@ class ConverterScreenState extends State<ConverterScreen> {
         // Selecting TO re-converts immediately when a result shows (§B).
         if (_hasResult) _convert();
       },
+    );
+  }
+
+  // "Save as default" / "Default calendars" toggle under the To field (web:
+  // #pair-default). Hidden while both sides are the same calendar.
+  Widget _pairToggle() {
+    final pair = (from: _fromId, to: _toId ?? 'gregorian');
+    if (pair.from == pair.to) return const SizedBox.shrink();
+    final saved = Prefs.instance.defaultPair == pair;
+    final color = saved ? kInk700 : kSignal;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: InkWell(
+        onTap: () => setState(
+            () => Prefs.instance.defaultPair = saved ? null : pair),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(saved ? Icons.star : Icons.star_border,
+                  size: 18, color: color),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  I18n.t(_lang, saved ? 'defaultPairSaved' : 'saveDefaultPair'),
+                  style: sans(kTsMeta, weight: FontWeight.w700, color: color),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -732,7 +768,11 @@ class ConverterScreenState extends State<ConverterScreen> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
-                child: _wideCalField(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _wideCalField(
                   calId: _toId ?? 'gregorian',
                   onPick: () async {
                     final id = await showCalendarPicker(context, _lang,
@@ -743,6 +783,9 @@ class ConverterScreenState extends State<ConverterScreen> {
                     _clearError();
                     if (_hasResult) _convert();
                   },
+                ),
+                    _pairToggle(),
+                  ],
                 ),
               ),
             ),

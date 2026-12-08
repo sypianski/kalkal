@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kalkal-v79';
+const CACHE_VERSION = 'kalkal-v80';
 // Relative to the SW scope so it works under a subdirectory mount
 // (e.g. /kalkal/). Absolute '/...' paths pointed at the origin root and
 // 404'd here, which aborted addAll and left the old SW serving stale builds.
@@ -11,6 +11,7 @@ const CORE_ASSETS = [
   './dynasties.html',
   './about.html',
   './app.html',
+  './settings.html',
   './css/fonts.css',
   './css/style.css',
   './css/eink.css',

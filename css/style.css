@@ -8737,3 +8737,27 @@ pre, code, kbd, samp { font-family: var(--font-code); }
 @media (max-width: 600px) {
   .page-nav a { font-size: 0.75rem !important; }
 }
+
+/* Zapis domyślnej pary kalendarzy: cichy przycisk tekstowy pod polem „Do" */
+.pair-default {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 32px;
+  margin-block-start: 4px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--signal-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-data);
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.pair-default[hidden] { display: none; }
+.pair-default.is-default { color: var(--ink-700); }
+.pair-default:hover { text-decoration: underline; }
+@media (max-width: 600px) { .pair-default { min-height: 44px; } }
+.settings-page-btn[hidden] { display: none !important; }
+html[data-display="eink"] .pair-default { color: #000; text-decoration: underline; }

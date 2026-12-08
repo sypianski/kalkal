@@ -942,7 +942,8 @@ class _AboutScreenState extends State<AboutScreen> {
                     Text(a('note'),
                         style: sans(kTsBody, color: kInk700, height: 1.5)),
                     const SizedBox(height: 14),
-                    Row(
+                    // IntrinsicHeight: stretch needs a bounded height in a scroll view
+                    IntrinsicHeight(child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Expanded(
@@ -956,7 +957,7 @@ class _AboutScreenState extends State<AboutScreen> {
                               onTap: () => _open(_kodeUrl)),
                         ),
                       ],
-                    ),
+                    )),
                     const SizedBox(height: 14),
                     _linkRows([
                       ('✉', a('email'),

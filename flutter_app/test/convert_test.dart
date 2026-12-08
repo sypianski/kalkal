@@ -174,6 +174,23 @@ void main() {
     expect(one.bridgeEq, isNull);
   });
 
+  test('copy formats: era tag and double date', () {
+    final out = convertDate(kWebCalendars['hijri']!,
+        kWebCalendars['gregorian']!, 1445, 1, 1, 'en');
+    expect(out.copyData.eraText, '${out.copyData.defaultText} AD');
+    expect(out.copyData.dualText, contains('1445 AH / '));
+    expect(withEra('15 March 797', 'roman', 797), '15 March 797 AUC');
+    expect(withEra('15 March -43', 'gregorian', -43), '15 March -43');
+  });
+
+  test('contextualRows follows the user list and its order', () {
+    final out = convertDate(kWebCalendars['hijri']!,
+        kWebCalendars['gregorian']!, 1445, 1, 1, 'en');
+    final rows = contextualRows(out.jd, null, 'hijri', 'gregorian', 'en',
+        order: ['coptic', 'hebrew']);
+    expect(rows.map((r) => r.calId).toList(), ['coptic', 'hebrew']);
+  });
+
   test('contextualRows: 19 Jul 2023 lists calendars in use, not src/tgt', () {
     final jd = kWebCalendars['gregorian']!.toJD(2023, 7, 19);
     final rows = contextualRows(jd, null, 'hijri', 'gregorian', 'en');

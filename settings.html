@@ -6,7 +6,7 @@
   <title>kalkal — Settings</title>
   <script src="js/display.js?v=59"></script>
   <link rel="stylesheet" href="css/fonts.css?v=3">
-  <link rel="stylesheet" href="css/style.css?v=66">
+  <link rel="stylesheet" href="css/style.css?v=67">
   <link rel="stylesheet" href="css/eink.css?v=59">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131311">
@@ -56,6 +56,36 @@
         <div class="settings-page-row">
           <button type="button" class="settings-page-btn" id="pair-remove" data-i18n="settingsPairRemove" hidden>Remove default</button>
         </div>
+      </div>
+
+      <div class="settings-page-group">
+        <h2 class="settings-page-heading" data-i18n="settingsFavHeading">Favourite calendars</h2>
+        <p class="settings-page-desc" data-i18n="settingsFavDesc">They appear at the top of the calendar list.</p>
+        <details class="settings-cals">
+          <summary><span data-i18n="settingsChoose">Choose</span> <span id="fav-count"></span></summary>
+          <ul class="settings-cal-list" id="fav-list"></ul>
+        </details>
+      </div>
+
+      <div class="settings-page-group">
+        <h2 class="settings-page-heading" data-i18n="contextualLabel">Other contemporaneous calendars</h2>
+        <p class="settings-page-desc" data-i18n="settingsCtxDesc">Which calendars to list under a result, and in what order. Only those in use on that date are shown.</p>
+        <details class="settings-cals">
+          <summary><span data-i18n="settingsChoose">Choose</span> <span id="ctx-count"></span></summary>
+          <ul class="settings-cal-list" id="ctx-list"></ul>
+          <button type="button" class="settings-page-btn" id="ctx-reset" data-i18n="settingsCtxReset" hidden>Restore default list</button>
+        </details>
+      </div>
+
+      <div class="settings-page-group">
+        <h2 class="settings-page-heading" data-i18n="settingsCopyHeading">Copied date</h2>
+        <p class="settings-page-desc" data-i18n="settingsCopyDesc">What the first copy button puts on the clipboard.</p>
+        <div class="settings-page-row" role="radiogroup" aria-label="Copied date">
+          <button type="button" class="settings-page-btn" role="radio" data-copy-pick="default" data-i18n="copyModeDate">Date only</button>
+          <button type="button" class="settings-page-btn" role="radio" data-copy-pick="era" data-i18n="copyModeEra">Date with era</button>
+          <button type="button" class="settings-page-btn" role="radio" data-copy-pick="dual" data-i18n="copyModeDual">Double date</button>
+        </div>
+        <p class="settings-example" id="copy-example"></p>
       </div>
 
       <div class="settings-page-group">
@@ -173,7 +203,8 @@
   </main>
 
   <script src="js/hijri.js?v=59"></script>
-  <script src="js/i18n.js?v=60"></script>
+  <script src="js/i18n.js?v=61"></script>
+  <script src="js/prefs.js?v=1"></script>
   <script src="js/pages.js?v=59"></script>
   <script>
   (function() {
@@ -299,7 +330,120 @@
       fillPair();
     });
 
+    // Listy kalendarzy: ulubione (pole wyboru) i „inne współczesne" (pole wyboru + kolejność)
+    function t() { return I18N[pageLang()] || I18N.en; }
+
+    function calRow(id, checked, onToggle) {
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = checked;
+      box.dataset.cal = id;
+      box.addEventListener('change', function() { onToggle(id, box.checked); });
+      label.appendChild(box);
+      label.appendChild(document.createTextNode(t().calendars[id]));
+      li.appendChild(label);
+      return li;
+    }
+
+    // Przebudowa listy nie może gubić fokusu klawiatury
+    function refocus(list, id, selector) {
+      var box = list.querySelector('input[data-cal="' + id + '"]');
+      if (!box) return;
+      var target = selector && box.closest('li').querySelector(selector);
+      (target && !target.disabled ? target : box).focus();
+    }
+
+    function fillFavs() {
+      var list = document.getElementById('fav-list');
+      var favs = kkPrefs.favCals();
+      list.textContent = '';
+      Object.keys(t().calendars)
+        .sort(function(a, b) { return t().calendars[a].localeCompare(t().calendars[b], pageLang()); })
+        .forEach(function(id) {
+          list.appendChild(calRow(id, favs.indexOf(id) >= 0, function(cal, on) {
+            var next = kkPrefs.favCals().filter(function(x) { return x !== cal; });
+            if (on) next.push(cal);
+            kkPrefs.setFavCals(next);
+            fillFavs();
+            refocus(list, cal);
+          }));
+        });
+      document.getElementById('fav-count').textContent = '(' + favs.length + ')';
+    }
+
+    function fillCtx() {
+      var list = document.getElementById('ctx-list');
+      var chosen = kkPrefs.contextCals();
+      var rest = kkPrefs.CONTEXT_DEFAULT.filter(function(id) { return chosen.indexOf(id) < 0; });
+      list.textContent = '';
+      function save(next, cal, selector) {
+        kkPrefs.setContextCals(next);
+        fillCtx();
+        refocus(list, cal, selector);
+      }
+      chosen.concat(rest).forEach(function(id) {
+        var i = chosen.indexOf(id);
+        var li = calRow(id, i >= 0, function(cal, on) {
+          var next = kkPrefs.contextCals().filter(function(x) { return x !== cal; });
+          if (on) next.push(cal);
+          save(next, cal);
+        });
+        if (i >= 0) {
+          [[-1, '↑', 'moveUp', 'up'], [1, '↓', 'moveDown', 'down']].forEach(function(m) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'settings-cal-move ' + m[3];
+            btn.textContent = m[1];
+            btn.title = t()[m[2]];
+            btn.setAttribute('aria-label', t()[m[2]] + ': ' + t().calendars[id]);
+            btn.disabled = i + m[0] < 0 || i + m[0] >= chosen.length;
+            btn.addEventListener('click', function() {
+              var next = chosen.slice();
+              next[i] = next[i + m[0]];
+              next[i + m[0]] = id;
+              save(next, id, '.' + m[3]);
+            });
+            li.appendChild(btn);
+          });
+        }
+        list.appendChild(li);
+      });
+      document.getElementById('ctx-count').textContent = '(' + chosen.length + ')';
+      document.getElementById('ctx-reset').hidden = chosen.join() === kkPrefs.CONTEXT_DEFAULT.join();
+    }
+    document.getElementById('ctx-reset').addEventListener('click', function() {
+      kkPrefs.setContextCals(null);
+      fillCtx();
+    });
+
+    // Przykład: ta sama data (1 muharram 1445 = 19 lipca 2023) w wybranym formacie
+    function fillCopy() {
+      var mode = kkPrefs.copyMode();
+      document.querySelectorAll('[data-copy-pick]').forEach(function(btn) {
+        var on = btn.dataset.copyPick === mode;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-checked', String(on));
+      });
+      var months = t().gregorianMonthsGen || t().gregorianMonths;
+      var d = Cal.jdToCivil(Cal.hijriToJD(1445, 1, 1, 'IIc'));
+      var date = d.day + ' ' + months[d.month - 1] + ' ' + d.year;
+      document.getElementById('copy-example').textContent =
+        mode === 'dual' ? '1 ' + t().hijriMonths[0] + ' 1445 AH / ' + date + ' AD'
+          : mode === 'era' ? date + ' AD' : date;
+    }
+    document.querySelectorAll('[data-copy-pick]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        kkPrefs.setCopyMode(btn.dataset.copyPick);
+        fillCopy();
+      });
+    });
+
     fillPair();
+    fillFavs();
+    fillCtx();
+    fillCopy();
     fillDescriptions();
     fillHijriExample();
     syncActive();

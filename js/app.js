@@ -382,15 +382,6 @@
     }
   });
 
-  // Contextual calendars: priority order and max count for "also in use" panel
-  const CONTEXTUAL_PRIORITY = [
-    'gregorian', 'hijri', 'julian', 'hebrew', 'coptic', 'byzantine',
-    'seleucid', 'syriac', 'solarHijri', 'yazdgerdi', 'armenian',
-    'ethiopian', 'roman', 'babylonian', 'macedonian', 'antiochene',
-    'egyptian', 'olympiad', 'spanish', 'ilkhani', 'rumi'
-  ];
-  const CONTEXTUAL_MAX = 6;
-
   // Variant display names (not translated — scholarly labels)
   const VARIANT_LABELS = {
     IIc: 'W\u00fcstenfeld',
@@ -961,6 +952,9 @@
       const t = I18N[currentLang];
       const lower = query.trim().toLowerCase();
       const results = [];
+      // Ulubione tylko w pełnej liście; przy filtrowaniu zwykłe grupy wystarczą (bez dubli)
+      const favs = lower ? [] : kkPrefs.favCals().filter(id => t.calendars[id]);
+      if (favs.length) results.push({ group: 'favorites', items: favs.map(id => ({ id, name: t.calendars[id] })) });
       CALENDAR_GROUPS.forEach(g => {
         const items = g.ids
           .filter(id => t.calendars[id])
@@ -1471,6 +1465,8 @@
       singleCopyData.yearPairText = tgtYearOnlyText + '/' + srcYearOnlyText;
     }
 
+    addCopyFormats(singleCopyData, src, srcFullText, y, tgt, g0.result.year);
+
     // Alternate variant results below bridge (when multiple variant groups differ)
     if (showVarLabels) {
       for (var gi = 0; gi < groupList.length; gi++) {
@@ -1690,6 +1686,8 @@
       rangeCopyData.yearPairText = smartTgtYears + '/' + smartSrcYears;
     }
 
+    addCopyFormats(rangeCopyData, src, srcNames[m1 - 1] + ' ' + smartSrcYears, y1, tgt, startResult.year);
+
     const rangeElements = [
       rangeBridge,
       buildBridgeEq(srcNames[m1 - 1] + ' ' + smartSrcYears, src.id, smartTgtYears, tgt.id),
@@ -1784,6 +1782,7 @@
     } else if (src.id === 'gregorian' && tgt.id !== 'gregorian') {
       yearCopyData.yearPairText = smartYrTgtYears + '/' + smartYrSrcYears;
     }
+    addCopyFormats(yearCopyData, src, smartYrSrcYears, year, tgt, startResult.year);
 
     const yearElements = [
       rangeBridge,
@@ -1984,7 +1983,7 @@
   function buildContextualPanel(jd, srcId, tgtId, t, jdEnd) {
     const isRange = jdEnd !== undefined;
     const matches = [];
-    for (const id of CONTEXTUAL_PRIORITY) {
+    for (const id of kkPrefs.contextCals()) {
       if (id === srcId || id === tgtId) continue;
       const cal = CALENDARS[id];
       if (!cal || !cal.historicalRange) continue;
@@ -2037,7 +2036,7 @@
   function buildOutOfEraPanel(jd, srcId, tgtId, t, jdEnd) {
     const isRange = jdEnd !== undefined;
     const matches = [];
-    for (const id of CONTEXTUAL_PRIORITY) {
+    for (const id of kkPrefs.CONTEXT_DEFAULT) {
       if (id === srcId || id === tgtId) continue;
       const cal = CALENDARS[id];
       if (!cal || !cal.historicalRange) continue;
@@ -2118,8 +2117,23 @@
     return yStart + '–' + yEnd + yearSuf;
   }
 
+  // Data z oznaczeniem ery do kopiowania. Daty rzymskie noszą „AUC", a przed rokiem 1
+  // gregoriańskim „AD" byłoby błędem (lata są tam astronomiczne albo z „p.n.e.").
+  function withEra(text, calId, firstYear) {
+    if (calId === 'roman') return text.indexOf('AUC') >= 0 ? text : text + ' AUC';
+    if (calId === 'gregorian' && firstYear <= 0) return text;
+    return text + ' ' + shortCalName(calId);
+  }
+
+  // Formaty „z erą" i „podwójna data" (źródłowa / docelowa), wybierane w Ustawieniach
+  function addCopyFormats(data, src, srcText, srcYear, tgt, tgtYear) {
+    data.eraText = withEra(data.defaultText, tgt.id, tgtYear);
+    data.dualText = withEra(srcText.replace(/\u00a0/g, ' '), src.id, srcYear) + ' / ' + data.eraText;
+  }
+
   // Row of copy buttons under the result, one per format. data shape:
-  //   { defaultText, yearOnlyText, yearPairText (or null), ... }
+  //   { defaultText, eraText, dualText, yearOnlyText, yearPairText (or null), ... }
+  // The format picked in Settings comes first.
   // Formats that would repeat an earlier one are skipped.
   // Kopiowanie do schowka z zapasową metodą: Clipboard API wymaga HTTPS i zgody przeglądarki,
   // a bez obsługi błędu przycisk po cichu nie działa. Zwraca Promise (odrzucony, gdy się nie uda).
@@ -2148,7 +2162,8 @@
   function buildCopyTrio(data, t) {
     var row = el('div', { class: 'copy-trio' });
     var seen = {};
-    [data.defaultText, data.yearOnlyText, data.yearPairText].forEach(function(text) {
+    var preferred = { era: data.eraText, dual: data.dualText }[kkPrefs.copyMode()];
+    [preferred, data.defaultText, data.yearOnlyText, data.yearPairText].forEach(function(text) {
       if (!text || seen[text]) return;
       seen[text] = true;
       var btn = el('button', { type: 'button', class: 'copy-trio-btn' });

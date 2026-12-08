@@ -16,7 +16,10 @@ import 'tokens.dart';
 /// "about … calendar" link under each field).
 Future<String?> showCalendarPicker(BuildContext context, String lang,
     {String? selectedId, void Function(String calId)? onAbout}) async {
-  final recent = Prefs.instance.recentCals;
+  final favs = Prefs.instance.favCals;
+  // A favourite is already on top, so it is not repeated under "Recent".
+  final recent =
+      Prefs.instance.recentCals.where((id) => !favs.contains(id)).toList();
   final picked = await showModalBottomSheet<String>(
     context: context,
     backgroundColor: kSurface,
@@ -24,52 +27,39 @@ Future<String?> showCalendarPicker(BuildContext context, String lang,
     constraints: BoxConstraints(
       maxHeight: MediaQuery.of(context).size.height * 0.75,
     ),
-    builder: (ctx) => SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        children: [
-          if (recent.isNotEmpty)
-            _GroupSection(
-              label: MobileI18n.t(lang, 'recent'),
-              children: [
-                for (final id in recent)
-                  _PickerItem(
-                    label: I18n.calendarName(lang, id),
-                    active: id == selectedId,
-                    onTap: () => Navigator.of(ctx).pop(id),
-                    onAbout: onAbout == null
-                        ? null
-                        : () {
-                            Navigator.of(ctx).pop();
-                            onAbout(id);
-                          },
-                    aboutLabel: _aboutLabel(lang, id),
-                  ),
-              ],
-            ),
-          for (final group in kCalendarGroups) ...[
-            _GroupSection(
-              label: I18n.calendarGroup(lang, group.group),
-              children: [
-                for (final id in group.items)
-                  _PickerItem(
-                    label: I18n.calendarName(lang, id),
-                    active: id == selectedId,
-                    onTap: () => Navigator.of(ctx).pop(id),
-                    onAbout: onAbout == null
-                        ? null
-                        : () {
-                            Navigator.of(ctx).pop();
-                            onAbout(id);
-                          },
-                    aboutLabel: _aboutLabel(lang, id),
-                  ),
-              ],
-            ),
+    builder: (ctx) {
+      Widget section(String label, List<String> ids) => _GroupSection(
+            label: label,
+            children: [
+              for (final id in ids)
+                _PickerItem(
+                  label: I18n.calendarName(lang, id),
+                  active: id == selectedId,
+                  onTap: () => Navigator.of(ctx).pop(id),
+                  onAbout: onAbout == null
+                      ? null
+                      : () {
+                          Navigator.of(ctx).pop();
+                          onAbout(id);
+                        },
+                  aboutLabel: _aboutLabel(lang, id),
+                ),
+            ],
+          );
+      return SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          children: [
+            if (favs.isNotEmpty)
+              section(I18n.calendarGroup(lang, 'favorites'), favs),
+            if (recent.isNotEmpty)
+              section(MobileI18n.t(lang, 'recent'), recent),
+            for (final group in kCalendarGroups)
+              section(I18n.calendarGroup(lang, group.group), group.items),
           ],
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
   if (picked != null) Prefs.instance.pushRecentCal(picked);
   return picked;

@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../engine/registry.dart';
+import '../logic/convert.dart' show kContextualDefault;
 
 class HistoryEntry {
   final String fromCal;
@@ -129,9 +130,39 @@ class Prefs {
     _sp.setStringList('kalkal-recent-cals', list);
   }
 
-  // ---- copy mode (kalkal-copy-mode): default | year | pair ----
-  String get copyMode => _sp.getString('kalkal-copy-mode') ?? 'default';
+  // ---- copy mode (kalkal-copy-mode): default | era | dual ----
+  static const copyModes = ['default', 'era', 'dual'];
+
+  String get copyMode {
+    final v = _sp.getString('kalkal-copy-mode');
+    return copyModes.contains(v) ? v! : 'default';
+  }
+
   set copyMode(String v) => _sp.setString('kalkal-copy-mode', v);
+
+  // ---- favourite calendars (kalkal-fav-cals), in the order they were added ----
+  List<String> get favCals =>
+      (_sp.getStringList('kalkal-fav-cals') ?? const <String>[])
+          .where(kWebCalendars.containsKey)
+          .toSet()
+          .toList();
+
+  set favCals(List<String> v) => v.isEmpty
+      ? _sp.remove('kalkal-fav-cals')
+      : _sp.setStringList('kalkal-fav-cals', v);
+
+  // ---- "Other contemporaneous calendars" (kalkal-context-cals): shown ids in
+  // order; null = the built-in list. ----
+  List<String>? get contextCals => _sp
+      .getStringList('kalkal-context-cals')
+      ?.where(kContextualDefault.contains)
+      .toSet()
+      .toList();
+
+  set contextCals(List<String>? v) =>
+      v == null || v.join() == kContextualDefault.join()
+          ? _sp.remove('kalkal-context-cals')
+          : _sp.setStringList('kalkal-context-cals', v);
 
   // ---- calendar variants (kalkal-<id>-variant) ----
   String? variantFor(String calId) => _sp.getString('kalkal-$calId-variant');

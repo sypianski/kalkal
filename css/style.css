@@ -8761,3 +8761,16 @@ pre, code, kbd, samp { font-family: var(--font-code); }
 @media (max-width: 600px) { .pair-default { min-height: 44px; } }
 .settings-page-btn[hidden] { display: none !important; }
 html[data-display="eink"] .pair-default { color: #000; text-decoration: underline; }
+
+/* Ustawienia: zwijane listy kalendarzy (ulubione, „inne współczesne") */
+.settings-cals summary { min-height: 44px; display: flex; align-items: center; gap: .4em; cursor: pointer; font-weight: 700; color: var(--signal-ink); }
+.settings-cals summary::after { content: '▾'; }
+.settings-cals[open] summary::after { content: '▴'; }
+.settings-cal-list { list-style: none; margin: 0 0 var(--space-sm); padding: 0; max-width: 30rem; }
+.settings-cal-list li { display: flex; align-items: center; gap: 6px; border-block-end: 1px solid var(--field-bg); }
+.settings-cal-list label { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.settings-cal-list input { width: 20px; height: 20px; flex: none; accent-color: var(--brut-signal); }
+.settings-cal-move { min-width: 44px; min-height: 40px; background: transparent; color: var(--ink-900); border: 1px solid var(--brut-ink); font: inherit; cursor: pointer; }
+.settings-cal-move:disabled { opacity: .3; cursor: default; }
+html[data-display="eink"] .settings-cals summary { color: #000; }
+html[data-display="eink"] .settings-cal-list input { accent-color: #000; }

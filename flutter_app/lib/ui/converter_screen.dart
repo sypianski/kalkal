@@ -35,7 +35,12 @@ class ConverterScreenState extends State<ConverterScreen> {
   int? _month;
 
   ConvertOutput? _out;
-  List<ContextRow> _ctx = const [];
+  String _ctxSrc = '', _ctxTgt = '';
+  // Built on demand, so a changed list in Settings shows without reconverting.
+  List<ContextRow> get _ctx => _out == null
+      ? const []
+      : contextualRows(_out!.jd, _out!.jdEnd, _ctxSrc, _ctxTgt, _lang,
+          order: Prefs.instance.contextCals);
   String? _tab; // active tab of the wide tile box: ctx | astro | bd | hist
   String? _fold; // open row of the phone result box: bd | astro | hist
   String? _error;
@@ -71,7 +76,8 @@ class ConverterScreenState extends State<ConverterScreen> {
 
   void _setOut(ConvertOutput out) {
     _out = out;
-    _ctx = contextualRows(out.jd, out.jdEnd, _src.id, _tgt.id, _lang);
+    _ctxSrc = _src.id;
+    _ctxTgt = _tgt.id;
   }
 
   void _clearError() {

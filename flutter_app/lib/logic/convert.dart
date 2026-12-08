@@ -28,6 +28,8 @@ class CopyData {
   final String yearOnlyText;
   final String fullBlockText;
   final String? yearPairText;
+  final String eraText; // default text + era tag
+  final String dualText; // source / target, both tagged
   final String tgtCalLabel;
   final String srcCalLabel;
   const CopyData({
@@ -36,9 +38,18 @@ class CopyData {
     required this.yearOnlyText,
     required this.fullBlockText,
     this.yearPairText,
+    required this.eraText,
+    required this.dualText,
     required this.tgtCalLabel,
     required this.srcCalLabel,
   });
+}
+
+/// withEra() in js/app.js: Roman dates carry "AUC"; no "AD" before year 1.
+String withEra(String text, String calId, int firstYear) {
+  if (calId == 'roman') return text.contains('AUC') ? text : '$text AUC';
+  if (calId == 'gregorian' && firstYear <= 0) return text;
+  return '$text ${shortCalName(calId)}';
 }
 
 class AstroItem {
@@ -541,6 +552,9 @@ ConvertOutput convertDate(
   final copyData = CopyData(
     kind: 'single',
     defaultText: tgtFullText,
+    eraText: withEra(tgtFullText, tgt.id, g0.result.year),
+    dualText: '${withEra(srcFullText, src.id, y)} / '
+        '${withEra(tgtFullText, tgt.id, g0.result.year)}',
     yearOnlyText: tgtYearOnlyText,
     fullBlockText: '$tgtFullText $tgtShort',
     yearPairText: yearPairText,
@@ -708,6 +722,9 @@ ConvertOutput convertRange(WebCalendar src, WebCalendar tgt, int y1, int m1,
     copyData: CopyData(
       kind: 'range',
       defaultText: smartTgtRange,
+      eraText: withEra(smartTgtRange, tgt.id, startResult.year),
+      dualText: '${withEra('${srcNames[m1 - 1]} $smartSrcYears', src.id, y1)} / '
+          '${withEra(smartTgtRange, tgt.id, startResult.year)}',
       yearOnlyText: smartTgtYears,
       fullBlockText: '$smartTgtRange ${shortCalName(tgt.id)}',
       yearPairText: yearPairText,
@@ -782,6 +799,9 @@ ConvertOutput convertYearRange(
     copyData: CopyData(
       kind: 'year-range',
       defaultText: smartTgtRange,
+      eraText: withEra(smartTgtRange, tgt.id, startResult.year),
+      dualText: '${withEra(smartSrcYears, src.id, year)} / '
+          '${withEra(smartTgtRange, tgt.id, startResult.year)}',
       yearOnlyText: smartTgtYears,
       fullBlockText: '$smartTgtRange ${shortCalName(tgt.id)}',
       yearPairText: yearPairText,
@@ -794,8 +814,8 @@ ConvertOutput convertYearRange(
 }
 
 
-// CONTEXTUAL_PRIORITY in js/app.js.
-const _kContextualPriority = [
+// CONTEXT_DEFAULT in js/prefs.js.
+const kContextualDefault = [
   'gregorian', 'hijri', 'julian', 'hebrew', 'coptic', 'byzantine',
   'seleucid', 'syriac', 'solarHijri', 'yazdgerdi', 'armenian',
   'ethiopian', 'roman', 'babylonian', 'macedonian', 'antiochene',
@@ -804,10 +824,12 @@ const _kContextualPriority = [
 
 /// buildContextualPanel() in js/app.js — the same moment in every calendar
 /// that was in use then (historicalRange contains [jd]), minus source/target.
+/// [order] is the user's own list from Settings.
 List<ContextRow> contextualRows(
-    double jd, double? jdEnd, String srcId, String tgtId, String lang) {
+    double jd, double? jdEnd, String srcId, String tgtId, String lang,
+    {List<String>? order}) {
   final rows = <ContextRow>[];
-  for (final id in _kContextualPriority) {
+  for (final id in order ?? kContextualDefault) {
     if (id == srcId || id == tgtId) continue;
     final cal = kWebCalendars[id];
     final range = cal?.historicalRange;

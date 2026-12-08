@@ -13,6 +13,7 @@ import '../engine/registry.dart';
 import '../i18n/i18n.dart';
 import '../i18n/pages_i18n.dart';
 import '../state/display.dart';
+import '../logic/convert.dart' show kContextualDefault;
 import '../state/prefs.dart';
 import 'tokens.dart';
 
@@ -123,6 +124,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: _variantList(calId),
                 ),
               if (_anyChanged) _resetLink(),
+              const SizedBox(height: 28),
+              ..._extraSections(wide),
               _einkSection(wide),
             ] else ...[
               _groupHeading(I18n.t(_lang, 'settingsVariantsHeading'), wide),
@@ -133,6 +136,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     padding: const EdgeInsets.only(top: 14),
                     child: _resetLink()),
               const SizedBox(height: 28),
+              ..._extraSections(wide),
               _einkSection(wide),
             ],
           ],
@@ -152,6 +156,161 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: _pill(I18n.t(_lang, 'settingsPairRemove'), false, wide,
           () => setState(() => Prefs.instance.defaultPair = null)),
     );
+  }
+
+  // Favourites, the "other calendars" list and the copy format.
+  final _unfolded = <String>{};
+
+  List<Widget> _extraSections(bool wide) => [
+        _group(
+          wide: wide,
+          heading: I18n.t(_lang, 'settingsCopyHeading'),
+          desc: I18n.t(_lang, 'settingsCopyDesc'),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (mode, key) in const [
+                ('default', 'copyModeDate'),
+                ('era', 'copyModeEra'),
+                ('dual', 'copyModeDual'),
+              ])
+                _pill(I18n.t(_lang, key), Prefs.instance.copyMode == mode, wide,
+                    () => setState(() => Prefs.instance.copyMode = mode)),
+            ],
+          ),
+        ),
+        _unfold('fav', I18n.t(_lang, 'settingsFavHeading'),
+            I18n.t(_lang, 'settingsFavDesc'), _favRows),
+        _unfold('ctx', I18n.t(_lang, 'contextualLabel'),
+            I18n.t(_lang, 'settingsCtxDesc'), _contextRows),
+        const SizedBox(height: 16),
+      ];
+
+  Widget _unfold(
+      String id, String title, String desc, List<Widget> Function() rows) {
+    final open = _unfolded.contains(id);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          onTap: () => setState(
+              () => open ? _unfolded.remove(id) : _unfolded.add(id)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              children: [
+                Flexible(
+                  child: Text(title,
+                      style: sans(kTsMeta,
+                          weight: FontWeight.w700, color: kInk700)),
+                ),
+                const SizedBox(width: 6),
+                Text(open ? '▴' : '▾',
+                    style: mono(kTsMeta,
+                        weight: FontWeight.w700, color: kInk600)),
+              ],
+            ),
+          ),
+        ),
+        if (open) ...[
+          Text(desc, style: sans(kTsMeta, color: kInk600, height: 1.45)),
+          const SizedBox(height: 6),
+          ...rows(),
+          const SizedBox(height: 8),
+        ],
+      ],
+    );
+  }
+
+  Widget _checkRow(String id, bool on, ValueChanged<bool> onChanged,
+      {List<Widget> trailing = const []}) {
+    return Row(
+      key: ValueKey('cal-$id'),
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: () => onChanged(!on),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Row(
+                children: [
+                  Checkbox(
+                    value: on,
+                    activeColor: kSignal,
+                    onChanged: (v) => onChanged(v ?? false),
+                  ),
+                  Expanded(
+                    child: Text(I18n.calendarName(_lang, id),
+                        style: sans(kTsBody)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        ...trailing,
+      ],
+    );
+  }
+
+  List<Widget> _favRows() {
+    final favs = Prefs.instance.favCals;
+    final ids = kWebCalendars.keys.toList()
+      ..sort((a, b) => I18n.calendarName(_lang, a)
+          .toLowerCase()
+          .compareTo(I18n.calendarName(_lang, b).toLowerCase()));
+    return [
+      for (final id in ids)
+        _checkRow(
+            id,
+            favs.contains(id),
+            (on) => setState(() => Prefs.instance.favCals = [
+                  ...favs.where((x) => x != id),
+                  if (on) id,
+                ])),
+    ];
+  }
+
+  List<Widget> _contextRows() {
+    final chosen = Prefs.instance.contextCals ?? kContextualDefault;
+    void save(List<String>? next) =>
+        setState(() => Prefs.instance.contextCals = next);
+
+    Widget move(int i, int step, IconData icon, String key) => IconButton(
+          icon: Icon(icon, size: 20),
+          tooltip: I18n.t(_lang, key),
+          onPressed: i + step < 0 || i + step >= chosen.length
+              ? null
+              : () {
+                  final next = [...chosen];
+                  next[i] = next[i + step];
+                  next[i + step] = chosen[i];
+                  save(next);
+                },
+        );
+
+    return [
+      for (var i = 0; i < chosen.length; i++)
+        _checkRow(
+          chosen[i],
+          true,
+          (_) => save([...chosen]..removeAt(i)),
+          trailing: [
+            move(i, -1, Icons.arrow_upward, 'moveUp'),
+            move(i, 1, Icons.arrow_downward, 'moveDown'),
+          ],
+        ),
+      for (final id in kContextualDefault)
+        if (!chosen.contains(id))
+          _checkRow(id, false, (_) => save([...chosen, id])),
+      if (chosen.join() != kContextualDefault.join())
+        Align(
+          alignment: Alignment.centerLeft,
+          child: _pill(I18n.t(_lang, 'settingsCtxReset'), false,
+              isWide(context), () => save(null)),
+        ),
+    ];
   }
 
   // Phone: underlined page title, like the headings on the sub-pages.

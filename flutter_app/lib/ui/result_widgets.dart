@@ -406,6 +406,11 @@ class _CopyTrioState extends State<CopyTrio> {
   List<String> get _texts {
     final seen = <String>{};
     return [
+      switch (Prefs.instance.copyMode) {
+        'era' => widget.data.eraText,
+        'dual' => widget.data.dualText,
+        _ => null,
+      },
       widget.data.defaultText,
       widget.data.yearOnlyText,
       widget.data.yearPairText,
@@ -835,6 +840,12 @@ class _CopyMenuState extends State<CopyMenu> {
     final single = widget.data.kind == 'single';
     String l(String k) => MobileI18n.t(widget.lang, k);
     final all = <(String, String?)>[
+      // The format picked in Settings is what the big button copies.
+      switch (Prefs.instance.copyMode) {
+        'era' => (I18n.t(widget.lang, 'copyModeEra'), widget.data.eraText),
+        'dual' => (I18n.t(widget.lang, 'copyModeDual'), widget.data.dualText),
+        _ => ('', null),
+      },
       (single ? l('fmtFull') : l('fmtRange'), widget.data.defaultText),
       (single ? l('fmtYear') : l('fmtYears'), widget.data.yearOnlyText),
       (l('fmtPair'), widget.data.yearPairText),

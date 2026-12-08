@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kalkal/main.dart';
+import 'package:kalkal/ui/settings_screen.dart';
 import 'package:kalkal/ui/tokens.dart';
 import 'package:kalkal/state/display.dart';
 import 'package:kalkal/state/prefs.dart';
@@ -26,6 +27,36 @@ Future<void> boot(WidgetTester t,
 }
 
 void main() {
+  testWidgets('settings: favourites, other calendars and copy format', (t) async {
+    await boot(t);
+    await t.tap(find.text('More'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('SETTINGS').last);
+    await t.pumpAndSettle();
+    final list = find
+        .descendant(
+            of: find.byType(SettingsScreen),
+            matching: find.byType(Scrollable))
+        .first;
+    Future<void> tapText(String text) async {
+      await t.scrollUntilVisible(find.text(text), 120, scrollable: list);
+      await t.pumpAndSettle();
+      await t.tap(find.text(text));
+      await t.pumpAndSettle();
+    }
+
+    await tapText('Double date');
+    expect(Prefs.instance.copyMode, 'dual');
+    await tapText('Favourite calendars');
+    await tapText('Coptic');
+    expect(Prefs.instance.favCals, ['coptic']);
+    await tapText('Favourite calendars');
+    await tapText('Other contemporaneous calendars');
+    await tapText('Hebrew');
+    expect(Prefs.instance.contextCals, isNot(contains('hebrew')));
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('saved default pair opens the converter and can be toggled',
       (t) async {
     await boot(t, prefs: {
